@@ -416,5 +416,123 @@ if (filterBtns.length && projects.length) {
   }
 })();
 
+/* ── Professional Updates (LinkedIn Sync Loader) ── */
+(async function initLinkedInSection() {
+  const container = document.getElementById('linkedinContainer');
+  const postsGrid = document.getElementById('linkedinPostsGrid');
+  const syncLastDate = document.getElementById('syncLastDate');
+  const syncStatusDot = document.getElementById('syncStatusDot');
+  const syncStatusText = document.getElementById('syncStatusText');
+
+  if (!container || !postsGrid) return;
+
+  try {
+    const res = await fetch('data/linkedin-posts.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    // 1. Update Synchronization Status Monitoring
+    if (data.lastSynced) {
+      const lastDate = new Date(data.lastSynced);
+      const formattedLast = lastDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      let nextStr = '';
+      if (data.nextScheduledSync) {
+        const nextDate = new Date(data.nextScheduledSync);
+        const formattedNext = nextDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+        nextStr = ` · Next sync: ${formattedNext}`;
+      }
+
+      if (syncLastDate) syncLastDate.textContent = `Last synced: ${formattedLast}${nextStr}`;
+      if (syncStatusDot) {
+        syncStatusDot.className = 'sync-dot' + (data.syncStatus === 'success' ? '' : ' pending');
+      }
+      if (syncStatusText) {
+        syncStatusText.textContent = data.syncStatus === 'success' ? 'Weekly sync active' : 'Sync scheduled';
+      }
+    } else {
+      if (syncLastDate) syncLastDate.textContent = 'Weekly sync schedule: Every Sunday at 00:00 UTC';
+      if (syncStatusDot) syncStatusDot.className = 'sync-dot pending';
+      if (syncStatusText) syncStatusText.textContent = 'Scheduled every 7 days';
+    }
+
+    // 2. Render Posts or Empty State
+    const posts = Array.isArray(data.posts) ? data.posts : [];
+    postsGrid.innerHTML = '';
+
+    if (!posts.length) {
+      const emptyCard = document.createElement('div');
+      emptyCard.className = 'linkedin-empty-card';
+      emptyCard.innerHTML = `
+        <div class="linkedin-empty-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+          </svg>
+        </div>
+        <h3 class="linkedin-empty-title">Awaiting Next Weekly Sync</h3>
+        <p class="linkedin-empty-desc">
+          Newly published updates are automatically captured once every 7 days by the background sync engine. Check back soon or visit my LinkedIn profile directly.
+        </p>
+      `;
+      postsGrid.appendChild(emptyCard);
+      return;
+    }
+
+    // Render up to 6 latest posts
+    const displayPosts = posts.slice(0, 6);
+    displayPosts.forEach(post => {
+      const card = document.createElement('article');
+      card.className = 'linkedin-card';
+
+      const postDate = post.publishedAt ? new Date(post.publishedAt) : new Date();
+      const formattedDate = postDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+      let mediaHtml = '';
+      if (post.media) {
+        mediaHtml = `
+          <div class="linkedin-card-media">
+            <img src="${escapeHtml(post.media)}" alt="LinkedIn post media" loading="lazy">
+          </div>
+        `;
+      }
+
+      card.innerHTML = `
+        ${mediaHtml}
+        <div class="linkedin-card-body">
+          <div class="linkedin-card-meta">
+            <span class="linkedin-card-date">${formattedDate}</span>
+            <svg class="linkedin-badge-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+            </svg>
+          </div>
+          <p class="linkedin-card-text">${escapeHtml(post.text)}</p>
+        </div>
+        <div class="linkedin-card-footer">
+          <a class="linkedin-view-link" href="${escapeHtml(post.url)}" target="_blank" rel="noreferrer" aria-label="View post on LinkedIn">
+            <span>View on LinkedIn</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      `;
+      postsGrid.appendChild(card);
+    });
+  } catch (err) {
+    console.warn('LinkedIn posts fetch error:', err);
+    postsGrid.innerHTML = `
+      <div class="linkedin-empty-card">
+        <p class="linkedin-empty-desc">
+          Unable to load live LinkedIn post records at this moment. You can view all recent updates directly on LinkedIn.
+        </p>
+      </div>
+    `;
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+})();
+
+
 
 
