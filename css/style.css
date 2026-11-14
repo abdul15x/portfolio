@@ -560,7 +560,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
 }
 
-/* ── HERO PROFILE CARD ── */
+/* ── HANGING UNIVERSITY ID BADGE ── */
 .art {
   position: relative;
   display: grid;
@@ -573,10 +573,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .art-stage {
   position: relative;
   width: 100%;
-  display: grid;
-  place-items: center;
-  padding: clamp(14px, 2.6vw, 24px) 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 10px 0 20px;
   will-change: opacity, transform;
+  perspective: 1200px;
 }
 
 .portrait-glow {
@@ -584,142 +586,546 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   width: min(88%, 340px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, rgba(15, 118, 110, 0.1), rgba(15, 118, 110, 0.03) 55%, transparent 75%);
-  top: 0;
-  right: 0;
+  background: radial-gradient(circle at 50% 40%, rgba(15, 118, 110, 0.1), rgba(15, 118, 110, 0.02) 60%, transparent 75%);
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 0;
   pointer-events: none;
 }
 
-.portrait-card {
+/* Hanging Assembly Rig */
+.badge-assembly {
   position: relative;
   z-index: 1;
-  width: min(360px, 100%);
-  margin: 0;
-  padding: 12px;
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  align-items: center;
+  width: min(340px, 100%);
+  transform-origin: 50% -25px;
+  animation: badgeSway 7s cubic-bezier(0.445, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+/* Gentle, natural pendulum hanging sway */
+@keyframes badgeSway {
+  0% {
+    transform: rotate(0deg) translateZ(0);
+  }
+  25% {
+    transform: rotate(1.15deg) translateZ(0);
+  }
+  50% {
+    transform: rotate(0deg) translateZ(0);
+  }
+  75% {
+    transform: rotate(-1.15deg) translateZ(0);
+  }
+  100% {
+    transform: rotate(0deg) translateZ(0);
+  }
+}
+
+/* ── FABRIC LANYARD & SILVER CLASP ── */
+.badge-lanyard {
+  position: relative;
+  width: 130px;
+  height: 68px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  margin-bottom: -15px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Woven twill fabric straps converging from top */
+.lanyard-strap {
+  position: absolute;
+  top: -24px;
+  width: 22px;
+  height: 74px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #0F766E 0px,
+    #0F766E 2px,
+    #115E59 2.5px,
+    #134E4A 4px
+  );
+  box-shadow: 
+    inset 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset -1px 0 0 rgba(0, 0, 0, 0.25),
+    0 4px 8px rgba(15, 23, 42, 0.14);
+}
+
+.lanyard-strap::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-left: 1px dashed rgba(255, 255, 255, 0.25);
+  border-right: 1px dashed rgba(255, 255, 255, 0.25);
+  pointer-events: none;
+}
+
+.strap-left {
+  left: 38px;
+  transform-origin: bottom center;
+  transform: rotate(11.5deg);
+}
+
+.strap-right {
+  right: 38px;
+  transform-origin: bottom center;
+  transform: rotate(-11.5deg);
+}
+
+/* Metal hardware connection (crimp + swivel ring + badge clip) */
+.lanyard-hardware {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 2px;
+}
+
+/* Brushed silver crimp clamp */
+.metal-crimp {
+  width: 26px;
+  height: 11px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 35%, #94A3B8 70%, #64748B 100%);
+  border: 1px solid #94A3B8;
+  border-radius: 2px;
+  box-shadow: 
+    0 2px 4px rgba(15, 23, 42, 0.18),
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.2);
+  position: relative;
+}
+
+.metal-crimp::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.35);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+/* Chrome swivel ring */
+.metal-ring {
+  width: 14px;
+  height: 14px;
+  margin-top: -2px;
+  border: 2.5px solid #94A3B8;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 
+    0 2px 4px rgba(15, 23, 42, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  z-index: 2;
+}
+
+/* Silver badge clip */
+.metal-clasp {
+  position: relative;
+  width: 18px;
+  height: 23px;
+  margin-top: -3px;
+  background: linear-gradient(180deg, #F8FAFC 0%, #CBD5E1 40%, #94A3B8 75%, #64748B 100%);
+  border: 1px solid #94A3B8;
+  border-radius: 4px 4px 5px 5px;
+  box-shadow: 
+    0 4px 8px rgba(15, 23, 42, 0.2),
+    inset 0 1px 1px #fff;
+  z-index: 4;
+}
+
+.clasp-spring {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #64748B;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5), 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Metal jaw locking visibly into the ID card slot */
+.clasp-jaw {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  background: linear-gradient(180deg, #E2E8F0 0%, #94A3B8 100%);
+  border: 1px solid #64748B;
+  border-radius: 2px 2px 4px 4px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+/* ── THE UNIVERSITY ID CARD ── */
+.id-card {
+  position: relative;
+  z-index: 1;
+  width: min(340px, 100%);
+  margin: 0;
+  padding: 14px 14px 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--line);
+  border-bottom: 2.5px solid var(--line-strong);
+  border-radius: 18px;
+  box-shadow: 
+    0 1px 2px rgba(23, 33, 43, 0.04),
+    0 10px 22px -3px rgba(23, 33, 43, 0.07),
+    0 24px 44px -6px rgba(23, 33, 43, 0.11);
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  overflow: hidden;
   transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), border-color 0.25s;
 }
 
-.art:hover .portrait-card {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-lg);
-  border-color: var(--line-strong);
+/* Card punch hole slot */
+.card-slot-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: -5px;
+  margin-bottom: 2px;
 }
 
-.portrait-top {
+.card-slot {
+  width: 38px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--bg);
+  box-shadow: 
+    inset 0 1.5px 3px rgba(15, 23, 42, 0.28),
+    0 1px 0 rgba(255, 255, 255, 0.85);
+  border: 0.5px solid rgba(15, 23, 42, 0.08);
+}
+
+/* Header: University Branding & Status */
+.card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 10px;
-  padding: 2px 4px;
-  font-size: clamp(0.64rem, 1.2vw, 0.7rem);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
 }
 
-.portrait-status {
-  display: inline-flex;
+.univ-brand {
+  display: flex;
   align-items: center;
-  gap: 6px;
-  color: var(--ink-soft);
-  white-space: nowrap;
+  gap: 8px;
+  min-width: 0;
 }
 
-.portrait-status i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+.univ-crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: var(--accent-soft);
   flex-shrink: 0;
 }
 
-.portrait-loc {
-  white-space: nowrap;
-  margin-left: auto;
+.univ-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
 }
 
-.portrait-media {
+.univ-name {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.univ-sub {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.card-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  font-size: 0.64rem;
+  font-weight: 600;
+  color: #065F46;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.status-pulse {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.25);
+  animation: dotPulse 2s ease-in-out infinite;
+}
+
+/* Photo Zone & Integrated Contactless IC Chip */
+.card-photo-zone {
   position: relative;
-  aspect-ratio: 4 / 5;
-  border-radius: calc(var(--radius-lg) - 6px);
+  width: 100%;
+}
+
+.card-photo-zone .portrait-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15 / 1;
+  border-radius: 12px;
   overflow: hidden;
   background: linear-gradient(145deg, #F1F5F9, #E2E8F0);
   border: 1px solid var(--line);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.portrait-media img {
+.card-photo-zone .portrait-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center top;
+  object-position: center 20%;
   display: block;
 }
 
-.portrait-media svg {
+.card-photo-zone .portrait-media svg {
   width: 100%;
   height: 100%;
 }
 
-.portrait-bottom {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 2px 4px 2px;
+/* Holographic / Metallic Smart-Chip */
+.card-ic-chip {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 32px;
+  height: 25px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #FEF3C7 0%, #F59E0B 50%, #D97706 100%);
+  border: 1px solid #B45309;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  z-index: 2;
+  overflow: hidden;
 }
 
-.portrait-id {
+.card-ic-chip .chip-wire {
+  position: absolute;
+  background: rgba(146, 64, 14, 0.45);
+}
+
+.card-ic-chip .w1 {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+
+.card-ic-chip .w2 {
+  left: 33%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+.card-ic-chip .w3 {
+  left: 66%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+
+/* Card Details & Credentials */
+.card-details {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.card-name-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-name {
+  font-size: clamp(1.05rem, 1.8vw, 1.18rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--ink);
+  margin: 0;
+}
+
+.card-role-line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 0.78rem;
+  line-height: 1.3;
+}
+
+.badge-role {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.badge-dot {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.badge-spec {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* Institutional Metadata Table */
+.card-meta-table {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 10px;
+  padding: 8px 10px;
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.meta-row {
   display: flex;
   flex-direction: column;
   gap: 1px;
   min-width: 0;
 }
 
-.portrait-id strong {
-  font-size: clamp(0.92rem, 1.8vw, 1.02rem);
+.meta-tag {
+  font-size: 0.6rem;
   font-weight: 600;
-  letter-spacing: -0.015em;
-  line-height: 1.25;
-  color: var(--ink);
-}
-
-.portrait-id span {
-  font-size: clamp(0.72rem, 1.3vw, 0.78rem);
-  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--muted);
-  line-height: 1.3;
 }
 
-.portrait-link {
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  display: grid;
-  place-items: center;
-  font-size: 1rem;
-  flex-shrink: 0;
+.meta-data {
+  font-size: 0.72rem;
+  font-weight: 500;
   color: var(--ink);
-  background: var(--subtle-bg);
-  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease-spring);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.portrait-link:hover {
+/* Footer: Barcode & Connect Action */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
+}
+
+.card-barcode-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.card-barcode {
+  width: 135px;
+  height: 19px;
+  display: block;
+}
+
+.barcode-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.card-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid rgba(15, 118, 110, 0.25);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s var(--ease-out);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.card-action-btn:hover {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  transform: rotate(45deg);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.22);
+}
+
+/* Laminated Gloss Sheen across Badge */
+.card-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 42%,
+    rgba(255, 255, 255, 0.55) 48%,
+    transparent 62%
+  );
+  opacity: 0.45;
+  pointer-events: none;
+  transform: translateX(-100%);
+  transition: transform 0.8s ease;
+}
+
+.badge-assembly:hover .card-sheen {
+  transform: translateX(100%);
+}
+
+.badge-assembly:hover {
+  animation-play-state: paused;
+}
+
+.badge-assembly:hover .id-card {
+  box-shadow: 
+    0 2px 4px rgba(23, 33, 43, 0.04),
+    0 14px 28px -2px rgba(23, 33, 43, 0.08),
+    0 28px 56px -8px rgba(23, 33, 43, 0.14);
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
 }
 
 /* ── MARQUEE TICKER ── */
@@ -2691,8 +3097,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     line-height: 1.05;
     letter-spacing: -0.03em;
   }
-  .portrait-media {
-    aspect-ratio: 1 / 1;
+  .badge-assembly {
+    width: min(340px, 94vw);
+  }
+  .badge-lanyard {
+    height: 60px;
+    margin-bottom: -13px;
+  }
+  .card-photo-zone .portrait-media {
+    aspect-ratio: 1.1 / 1;
   }
   .contact-panel {
     padding: clamp(20px, 5vw, 26px);
@@ -2744,6 +3157,16 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .reveal, .hero-copy > *, .art, .project-list {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .badge-assembly {
+    animation: none !important;
+    transform: none !important;
+  }
+  .card-sheen {
+    display: none !important;
+  }
+  .status-pulse {
+    animation: none !important;
   }
   .qadam-ring .fill {
     stroke-dashoffset: 45;
