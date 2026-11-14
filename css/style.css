@@ -887,13 +887,22 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--accent);
 }
 
-.about-art .handwritten {
-  font-size: clamp(0.95rem, 2vw, 1.25rem);
-  font-weight: 500;
-  display: inline-block;
-  margin-top: 4px;
+.about-tag {
+  font-size: clamp(0.64rem, 1.1vw, 0.72rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
   color: var(--muted);
-  position: relative;
+  margin-bottom: 2px;
+}
+
+.about-spec {
+  font-size: clamp(0.84rem, 1.4vw, 0.92rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  margin-top: 4px;
+  line-height: 1.45;
+  max-width: 28ch;
 }
 
 .spark {
@@ -983,23 +992,56 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .exp-row h3 {
-  margin: 0 0 6px;
+  margin: 0 0 4px;
   font-size: clamp(1.05rem, 1.8vw, 1.18rem);
   letter-spacing: -0.015em;
   font-weight: 600;
   color: var(--ink);
 }
 
-.exp-row p {
-  margin: 0;
+.exp-company {
+  margin: 0 0 8px;
+  font-size: clamp(0.82rem, 1.3vw, 0.88rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.exp-company span {
   color: var(--muted);
-  line-height: 1.65;
+  font-weight: 400;
+}
+
+.exp-desc {
+  margin: 0 0 8px;
+  color: var(--muted);
+  line-height: 1.6;
   font-size: clamp(0.88rem, 1.4vw, 0.94rem);
   font-weight: 400;
 }
 
-.exp-row p strong {
-  color: var(--ink);
+.exp-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.exp-bullets li {
+  position: relative;
+  padding-left: 15px;
+  font-size: clamp(0.84rem, 1.3vw, 0.9rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.exp-bullets li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
   font-weight: 600;
 }
 
@@ -1808,14 +1850,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .blog-meta {
   display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  font-size: clamp(0.66rem, 1.2vw, 0.72rem);
-  font-weight: 500;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.blog-tag {
+  font-size: clamp(0.64rem, 1.1vw, 0.7rem);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.blog-read {
+  font-size: clamp(0.66rem, 1.1vw, 0.72rem);
   color: var(--muted);
-  margin-bottom: 10px;
+  font-weight: 500;
 }
 
 .blog-card h3 {
@@ -1832,33 +1884,39 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   line-height: 1.6;
   font-size: clamp(0.86rem, 1.4vw, 0.92rem);
   font-weight: 400;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
 }
 
-.blog-link {
-  font-size: clamp(0.74rem, 1.3vw, 0.8rem);
-  font-weight: 500;
-  color: var(--accent);
-  align-self: flex-start;
-  transition: color 0.2s;
+.blog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
   margin-top: auto;
   padding-top: 12px;
+  border-top: 1px solid var(--line);
 }
 
-.blog-link.is-soon {
+.blog-tech {
+  font-size: clamp(0.7rem, 1.2vw, 0.76rem);
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+
+.blog-status {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
+  font-size: clamp(0.64rem, 1.1vw, 0.7rem);
   color: var(--muted);
-  cursor: default;
+  font-weight: 500;
 }
 
-.blog-link.is-soon:before {
-  content: "";
-  width: 6px;
-  height: 6px;
+.blog-status i {
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
-  background: var(--line-strong);
+  background: var(--accent-secondary);
 }
 
 /* ── CONTACT BOARD ── */
