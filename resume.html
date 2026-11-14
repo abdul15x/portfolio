@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#F8FAFC" />
+<title>Abdul Moueed Ahmad — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #141C27;
+  --ink-soft: #334155;
+  --muted: #64748B;
+  --line: #E2E8F0;
+  --line-strong: #CBD5E1;
+  --bg: #FFFFFF;
+  --accent: #526F91;
+  --accent-soft: rgba(82, 111, 145, 0.1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 15px; }
+body {
+  background: #F8FAFC;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  padding: 24px 24px 100px;
+  font-feature-settings: "ss01", "cv11";
+  overflow-x: hidden;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.page {
+  width: min(210mm, 100%);
+  min-height: 297mm;
+  background: var(--bg);
+  margin: 0 auto;
+  padding: 16mm 15mm;
+  box-shadow: 0 10px 30px -10px rgba(20, 28, 39, 0.12);
+  border: 1px solid var(--line);
+  position: relative;
+  overflow: hidden;
+}
+.page:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent) 30%, var(--ink) 30%, var(--ink) 100%);
+}
+header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 20px;
+  align-items: start;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.name {
+  font-size: 24pt;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+.name span {
+  color: var(--accent);
+}
+.role {
+  font-size: 8.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.role:before {
+  content: "";
+  display: inline-block;
+  width: 16px;
+  height: 1.5px;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.contact-block {
+  font-size: 8.5pt;
+  line-height: 1.6;
+  text-align: right;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.contact-block a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--line-strong);
+  padding-bottom: 1px;
+}
+.contact-block a:hover {
+  color: var(--accent);
+}
+.contact-block .icon {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 4px;
+}
+section {
+  margin-bottom: 14px;
+}
+.sec-title {
+  font-size: 8.5pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sec-title:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.sec-title .num {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: 8pt;
+  font-weight: 600;
+}
+.summary {
+  font-size: 9pt;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+.summary strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.exp {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.exp-item {
+  display: grid;
+  grid-template-columns: 78pt 1fr;
+  gap: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--line);
+}
+.exp-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+.exp-meta {
+  font-size: 7.5pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  padding-top: 2px;
+}
+.exp-meta .tag {
+  display: inline-block;
+  margin-top: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 6.5pt;
+  font-weight: 500;
+  border: 1px solid rgba(82, 111, 145, 0.25);
+}
+.exp-body h3 {
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.exp-body .org {
+  font-size: 8.5pt;
+  color: var(--ink-soft);
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.exp-body .org span {
+  color: var(--muted);
+  font-weight: 400;
+}
+.exp-body ul {
+  list-style: none;
+  padding: 0;
+  margin: 3px 0 0;
+  font-size: 8.5pt;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+.exp-body li {
+  padding-left: 14px;
+  position: relative;
+  margin-bottom: 2px;
+}
+.exp-body li:before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+.projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.proj {
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  position: relative;
+}
+.proj:before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+}
+.proj h4 {
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 3px;
+  padding-left: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+}
+.proj h4 .badge {
+  font-size: 6pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 1.5px 5px;
+  border-radius: 3px;
+  border: 1px solid rgba(82, 111, 145, 0.25);
+  white-space: nowrap;
+}
+.proj p {
+  font-size: 7.8pt;
+  line-height: 1.45;
+  color: var(--muted);
+  padding-left: 6px;
+  margin-bottom: 4px;
+}
+.proj .stack {
+  font-size: 7pt;
+  font-weight: 500;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+  padding-left: 6px;
+}
+.proj .stack span {
+  color: var(--line-strong);
+  margin: 0 3px;
+  font-weight: 400;
+}
+.skills {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 16px;
+}
+.skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.skill-label {
+  font-size: 7.2pt;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 1px;
+}
+.skill-values {
+  font-size: 8.2pt;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  font-weight: 500;
+}
+.edu {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+}
+.edu-left h3 {
+  font-size: 9.5pt;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 2px;
+  color: var(--ink);
+}
+.edu-left p {
+  font-size: 8.5pt;
+  color: var(--muted);
+  line-height: 1.45;
+}
+.edu-right {
+  font-size: 7.5pt;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+  padding-top: 2px;
+}
+.foot {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7pt;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.foot .accent {
+  color: var(--accent);
+}
+.print-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid var(--line-strong);
+  padding: 12px 20px;
+  border-radius: 99px;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px -4px rgba(20, 28, 39, 0.15);
+  transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.print-btn-icon {
+  display: none;
+}
+.print-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(82, 111, 145, 0.3);
+}
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  body {
+    background: #fff;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    box-shadow: none;
+    border: none;
+    padding: 14mm 14mm;
+  }
+  .print-btn {
+    display: none;
+  }
+  a {
+    color: inherit !important;
+    border: none !important;
+  }
+}
+@media screen and (max-width: 860px) {
+  body { padding: 14px 14px 96px; }
+  .page { width: 100%; min-height: auto; padding: 24px 20px; }
+  header { grid-template-columns: 1fr; }
+  .contact-block { text-align: left; }
+  .projects { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: 1fr; }
+  .exp-item { grid-template-columns: 1fr; }
+  .exp-meta { display: flex; gap: 8px; align-items: center; }
+  .exp-meta .tag { margin-top: 0; }
+  .print-btn {
+    width: 44px;
+    height: 44px;
+    bottom: 16px;
+    right: 16px;
+    padding: 0;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .print-btn .print-btn-text { display: none; }
+  .print-btn .print-btn-icon { display: block; }
+}
+@media screen and (max-width: 600px) {
+  .page { padding: 20px 14px; }
+  .name { font-size: 20pt; }
+  .proj h4 { flex-wrap: wrap; }
+  .edu { flex-direction: column; gap: 4px; }
+  .edu-right { text-align: left; padding-top: 0; }
+  .foot { flex-direction: column; align-items: flex-start; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<div class="page" role="document">
+  <header>
+    <div>
+      <div class="name">Abdul Moueed<span>.</span></div>
+      <div class="role">Backend Developer · BSCS Student</div>
+    </div>
+    <div class="contact-block">
+      <div><span class="icon">✉</span><a href="mailto:abdulmoueedahmad@gmail.com">abdulmoueedahmad@gmail.com</a></div>
+      <div><span class="icon">⌂</span>Islamabad, Pakistan</div>
+      <div><span class="icon">↗</span><a href="https://github.com/abdul15x" target="_blank" rel="noreferrer">github.com/abdul15x</a></div>
+      <div><span class="icon">↗</span><a href="https://www.linkedin.com/in/abdul15" target="_blank" rel="noreferrer">linkedin.com/in/abdul15</a></div>
+    </div>
+  </header>
+  <section>
+    <div class="sec-title"><span class="num">01</span> Profile</div>
+    <p class="summary">Computer science student and aspiring backend developer with hands-on experience in <strong>Java, Spring Boot, and REST APIs</strong>. Building projects across AI and blockchain while studying how systems work behind the scenes. Focused on writing clean, testable code and shipping small, working versions before adding scope.</p>
+  </section>
+  <section>
+    <div class="sec-title"><span class="num">02</span> Experience</div>
+    <div class="exp">
+      <div class="exp-item">
+        <div class="exp-meta">Jul 2026 — Sep 2026<span class="tag">Internship</span></div>
+        <div class="exp-body">
+          <h3>Software Development Intern</h3>
+          <div class="org">Stella Technology Pvt. <span>· Islamabad, PK</span></div>
+          <ul>
+            <li>Worked in a backend development internship environment with Java and Spring Boot.</li>
+            <li>Contributed to REST API design and business-logic implementation under senior review.</li>
+            <li>Debugged service-layer issues and wrote integration tests for API endpoints.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">Ongoing<span class="tag">Self-directed</span></div>
+        <div class="exp-body">
+          <h3>Blockchain &amp; AI Projects</h3>
+          <div class="org">Independent <span>· Project-based learning</span></div>
+          <ul>
+            <li>Exploring Algorand smart contracts, wallet connectivity, and on-chain transaction flow.</li>
+            <li>Building explainable AI prototypes for threat detection and user-behavior analysis.</li>
+            <li>Automating everyday workflows with n8n, OpenAI, and Telegram integrations.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-title"><span class="num">03</span> Selected Projects</div>
+    <div class="projects">
+      <div class="proj"><h4>InsiderShield AI <span class="badge">In dev</span></h4><p>Explainable AI for detecting unusual user behavior and investigating insider threats.</p><div class="stack">Python<span>·</span>FastAPI<span>·</span>XAI</div></div>
+      <div class="proj"><h4>BloodChain <span class="badge">Prototype</span></h4><p>Blockchain-based blood donation platform with transparent campaigns and verifiable participation.</p><div class="stack">Algorand<span>·</span>Next.js<span>·</span>Pera</div></div>
+      <div class="proj"><h4>Qadam <span class="badge">Concept</span></h4><p>Gamified fitness app that turns walking into friendly competition with step goals and territory claiming.</p><div class="stack">Kotlin<span>·</span>Android<span>·</span>Gamification</div></div>
+      <div class="proj"><h4>n8n AI Workflows <span class="badge">Experiment</span></h4><p>Automation flows connecting AI tools, Telegram, Google Sheets, and messaging services.</p><div class="stack">n8n<span>·</span>OpenAI<span>·</span>Webhooks</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-title"><span class="num">04</span> Technical Skills</div>
+    <div class="skills">
+      <div class="skill-row"><div class="skill-label">Languages</div><div class="skill-values">Java · Python · TypeScript · Kotlin · SQL</div></div>
+      <div class="skill-row"><div class="skill-label">Backend</div><div class="skill-values">Spring Boot · REST APIs · FastAPI · PostgreSQL</div></div>
+      <div class="skill-row"><div class="skill-label">Frontend</div><div class="skill-values">Next.js · React · HTML/CSS · Tailwind</div></div>
+      <div class="skill-row"><div class="skill-label">Blockchain &amp; AI</div><div class="skill-values">Algorand · Smart Contracts · n8n · OpenAI</div></div>
+      <div class="skill-row"><div class="skill-label">Tools</div><div class="skill-values">Git · GitHub · Postman · Linux CLI</div></div>
+      <div class="skill-row"><div class="skill-label">Concepts</div><div class="skill-values">OOP · Data Structures · REST Design · Agile</div></div>
+    </div>
+  </section>
+  <section>
+    <div class="sec-title"><span class="num">05</span> Education</div>
+    <div class="edu">
+      <div class="edu-left"><h3>BS Computer Science</h3><p>Air University · Islamabad, Pakistan</p></div>
+      <div class="edu-right">Expected 2027</div>
+    </div>
+  </section>
+  <div class="foot">
+    <div>Abdul Moueed Ahmad · Résumé</div>
+    <div>Updated <span id="updated">2026</span> <span class="accent">✦</span></div>
+  </div>
+</div>
+<button class="print-btn" onclick="window.print()" aria-label="Print or save résumé as PDF">
+  <svg class="print-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+  <span class="print-btn-text">Print / Save as PDF</span>
+</button>
+<script>document.getElementById('updated').textContent = new Date().toLocaleDateString('en', {month:'short', year:'numeric'});</script>
+</body>
+</html>
