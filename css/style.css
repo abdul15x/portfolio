@@ -604,7 +604,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* ── FABRIC LANYARD & SILVER CLASP ── */
 .badge-lanyard {
   position: relative;
-  width: 130px;
+  width: 80px;
   height: 68px;
   display: flex;
   justify-content: center;
@@ -614,10 +614,12 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   pointer-events: none;
 }
 
-/* Woven twill fabric straps converging from top */
+/* Single woven twill fabric ribbon extending straight down from top */
 .lanyard-strap {
   position: absolute;
   top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 22px;
   height: 74px;
   background: repeating-linear-gradient(
@@ -640,18 +642,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-left: 1px dashed rgba(255, 255, 255, 0.25);
   border-right: 1px dashed rgba(255, 255, 255, 0.25);
   pointer-events: none;
-}
-
-.strap-left {
-  left: 38px;
-  transform-origin: bottom center;
-  transform: rotate(11.5deg);
-}
-
-.strap-right {
-  right: 38px;
-  transform-origin: bottom center;
-  transform: rotate(-11.5deg);
 }
 
 /* Metal hardware connection (crimp + swivel ring + badge clip) */
