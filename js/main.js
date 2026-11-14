@@ -193,48 +193,4 @@ if (filterBtns.length && projects.length) {
   });
 }
 
-/* ── Hanging University ID Badge: Subtle 3D Desktop Tilt ── */
-(function initBadgeTilt() {
-  const badgeAssembly = document.getElementById('badgeAssembly');
-  const idCard = document.getElementById('idCard');
-  if (!badgeAssembly || !idCard) return;
-
-  const finePointer = window.matchMedia('(pointer: fine)');
-  if (!finePointer.matches || reduceMotion.matches) return;
-
-  let bounds = null;
-  let rafId = null;
-
-  function onMouseMove(e) {
-    if (!bounds) bounds = badgeAssembly.getBoundingClientRect();
-    const x = e.clientX - bounds.left;
-    const y = e.clientY - bounds.top;
-    const centerX = bounds.width / 2;
-    const centerY = bounds.height / 2;
-
-    const rotateX = ((centerY - y) / centerY) * 3.5;
-    const rotateY = ((x - centerX) / centerX) * 4.5;
-
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(() => {
-      idCard.style.transform = `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-3px) scale(1.01)`;
-    });
-  }
-
-  function onMouseEnter() {
-    bounds = badgeAssembly.getBoundingClientRect();
-    idCard.style.transition = 'transform 0.12s ease-out, box-shadow 0.25s ease-out, border-color 0.2s';
-  }
-
-  function onMouseLeave() {
-    bounds = null;
-    if (rafId) cancelAnimationFrame(rafId);
-    idCard.style.transition = 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease-out, border-color 0.2s';
-    idCard.style.transform = '';
-  }
-
-  badgeAssembly.addEventListener('mouseenter', onMouseEnter);
-  badgeAssembly.addEventListener('mousemove', onMouseMove);
-  badgeAssembly.addEventListener('mouseleave', onMouseLeave);
-})();
 
