@@ -165,10 +165,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .nav {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: clamp(12px, 1.8vw, 20px);
   padding: clamp(12px, 1.8vw, 16px) 0;
   position: relative;
   z-index: 20;
@@ -195,6 +195,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Brand Logo */
 .brand {
+  grid-column: 1;
+  justify-self: start;
   font-weight: 700;
   letter-spacing: -0.04em;
   font-size: clamp(1.15rem, 2.5vw, 1.3rem);
@@ -215,19 +217,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transform: rotate(180deg) scale(1.1);
 }
 
-/* Nav links */
+/* Nav links - on desktop display: contents enables clean 3-part grid alignment */
 .navlinks {
-  display: flex;
-  align-items: center;
-  gap: clamp(12px, 2vw, 24px);
-  margin-left: auto;
-  font-size: 0.88rem;
+  display: contents;
 }
 
 .nav-primary {
+  grid-column: 2;
+  justify-self: center;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 26px);
+  gap: clamp(18px, 2.6vw, 32px);
 }
 
 .nav-primary a {
@@ -236,7 +236,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   white-space: nowrap;
   font-weight: 500;
   color: var(--muted);
-  padding: 6px 0;
+  padding: 6px 4px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .nav-primary a:after {
@@ -253,7 +255,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .nav-primary a:hover {
-  color: var(--ink);
+  color: var(--accent);
 }
 
 .nav-primary a:hover:after,
@@ -262,8 +264,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 .nav-primary a.active {
-  color: var(--ink);
+  color: var(--accent);
   font-weight: 600;
+}
+
+/* Nav Actions (Right-aligned Social links + CTA button) */
+.nav-actions {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 1.5vw, 16px);
 }
 
 .nav-socials {
@@ -3281,8 +3292,14 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 820px) {
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
   .menu-btn {
     display: grid;
+    margin-left: auto;
   }
   .navlinks {
     display: none;
@@ -3328,11 +3345,17 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     background: var(--accent-soft);
     color: var(--accent);
   }
-  .nav-socials {
+  .nav-actions {
+    display: flex;
+    flex-direction: column;
     gap: 8px;
     margin-top: 6px;
-    padding-top: 8px;
+    padding-top: 10px;
     border-top: 1px solid var(--line);
+  }
+  .nav-socials {
+    display: flex;
+    gap: 8px;
   }
   .icon-link {
     width: 42px;
@@ -3342,7 +3365,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
   .nav-cta {
     width: 100%;
-    margin-top: 6px;
+    margin-top: 4px;
+    justify-content: center;
   }
   .section-head {
     flex-direction: column;
@@ -3631,6 +3655,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
     gap: 10px 18px;
   }
   .no-js .nav-primary a { padding: 4px 0; }
+  .no-js .nav-actions { display: flex; align-items: center; gap: 10px; }
   .no-js .nav-socials { border: 0; margin: 0; padding: 0; }
   .no-js .nav-cta { width: auto; }
 }
