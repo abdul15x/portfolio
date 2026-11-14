@@ -2761,7 +2761,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .linkedin-card-meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
 }
 
@@ -2771,9 +2770,35 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
 }
 
+.linkedin-card-category {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
 .linkedin-badge-icon {
   color: #0A66C2;
   flex-shrink: 0;
+  margin-left: auto;
+}
+
+.linkedin-card-title {
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: -0.015em;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .linkedin-card-text {

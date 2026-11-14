@@ -680,40 +680,20 @@
   </div>
 </section>
 
-<!-- ── PROFESSIONAL UPDATES (LINKEDIN INTEGRATION) ── -->
+<!-- ── PROFESSIONAL UPDATES (LINKEDIN POSTS) ── -->
 <section class="wrap section reveal" id="updates" aria-label="Professional Updates">
   <div class="section-head">
     <div>
-      <div class="kicker">LinkedIn Sync</div>
+      <div class="kicker">LinkedIn Updates</div>
       <h2>Professional Updates.</h2>
     </div>
     <p>Sharing what I'm building, learning, and exploring in technology.</p>
   </div>
 
   <div class="linkedin-container" id="linkedinContainer">
-    <!-- Sync Status Monitor Bar -->
-    <div class="linkedin-sync-bar" id="linkedinSyncBar" aria-live="polite">
-      <div class="sync-status-indicator">
-        <span class="sync-dot" id="syncStatusDot" aria-hidden="true"></span>
-        <span class="sync-label" id="syncStatusText">Synchronized weekly</span>
-      </div>
-      <div class="sync-timestamps" id="syncTimestamps">
-        <span id="syncLastDate">Checking schedule...</span>
-      </div>
-    </div>
-
     <!-- Posts Grid -->
     <div class="linkedin-posts-grid" id="linkedinPostsGrid">
-      <!-- Loading Skeletons -->
-      <article class="linkedin-card skeleton-card">
-        <div class="skeleton-shimmer"></div>
-      </article>
-      <article class="linkedin-card skeleton-card">
-        <div class="skeleton-shimmer"></div>
-      </article>
-      <article class="linkedin-card skeleton-card">
-        <div class="skeleton-shimmer"></div>
-      </article>
+      <!-- Rendered dynamically from js/linkedin-posts.js -->
     </div>
 
     <!-- Direct Profile Link Footer -->
@@ -871,6 +851,7 @@
   </div>
 </footer>
 <button class="back-top" id="backTop" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script src="js/linkedin-posts.js" defer></script>
 <script src="js/main.js" defer></script>
 </body>
 </html>
