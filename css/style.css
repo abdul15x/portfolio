@@ -566,8 +566,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   display: grid;
   place-items: center;
   min-width: 0;
-  opacity: 0;
-  animation: heroIn 0.8s var(--ease-out) 0.3s forwards;
+  opacity: 1;
 }
 
 .art-stage {
@@ -577,7 +576,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   justify-content: center;
   align-items: flex-start;
   padding: 10px 0 20px;
-  will-change: opacity, transform;
 }
 
 .portrait-glow {

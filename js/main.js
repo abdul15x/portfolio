@@ -42,26 +42,8 @@ if (menuBtn && nav && navWrap) {
 /* ── Scroll: progress bar + sticky nav + back-to-top ── */
 const progressBar = document.getElementById('progressBar');
 const backTop = document.getElementById('backTop');
-const heroArt = document.querySelector('.art');
-const artStage = document.querySelector('.art-stage');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let scrollTick = false;
-
-function updateHeroArt() {
-  if (!heroArt || !artStage) return;
-
-  if (reduceMotion.matches) {
-    artStage.style.opacity = '';
-    artStage.style.transform = '';
-    return;
-  }
-
-  const rect = heroArt.getBoundingClientRect();
-  const progress = Math.min(Math.max(-rect.top / rect.height, 0), 1);
-
-  artStage.style.opacity = (1 - progress).toFixed(3);
-  artStage.style.transform = `translate3d(0, ${(-28 * progress).toFixed(1)}px, 0) scale(${(1 - 0.05 * progress).toFixed(3)})`;
-}
 
 function updateScrollUI() {
   const doc = document.documentElement;
@@ -71,7 +53,6 @@ function updateScrollUI() {
   if (progressBar) progressBar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
   if (navWrap) navWrap.classList.toggle('scrolled', scrolled > 20);
   if (backTop) backTop.classList.toggle('show', scrolled > 400);
-  updateHeroArt();
 
   scrollTick = false;
 }
