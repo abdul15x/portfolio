@@ -2661,101 +2661,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   }
 }
 
-/* ── BLOG / WRITING SECTION ── */
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2.5vw, 22px);
-}
-
-.blog-card {
-  background: var(--card-bg);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: clamp(18px, 2.6vw, 22px);
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s, border-color 0.25s;
-  box-shadow: var(--shadow-soft);
-  display: flex;
-  flex-direction: column;
-}
-
-.blog-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--line-strong);
-}
-
-.blog-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.blog-tag {
-  font-size: clamp(0.64rem, 1.1vw, 0.7rem);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-}
-
-.blog-read {
-  font-size: clamp(0.66rem, 1.1vw, 0.72rem);
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.blog-card h3 {
-  font-size: clamp(1.05rem, 1.8vw, 1.18rem);
-  letter-spacing: -0.015em;
-  margin: 0 0 8px;
-  line-height: 1.35;
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.blog-card p {
-  color: var(--muted);
-  line-height: 1.6;
-  font-size: clamp(0.86rem, 1.4vw, 0.92rem);
-  font-weight: 400;
-  margin: 0 0 16px;
-}
-
-.blog-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-}
-
-.blog-tech {
-  font-size: clamp(0.7rem, 1.2vw, 0.76rem);
-  color: var(--ink-soft);
-  font-weight: 500;
-}
-
-.blog-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: clamp(0.64rem, 1.1vw, 0.7rem);
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.blog-status i {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-secondary);
-}
-
 /* ── CONTACT BOARD ── */
 .contact-intro {
   margin-bottom: clamp(20px, 3vw, 28px);
@@ -3311,12 +3216,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 /* ── RESPONSIVE BREAKPOINTS ── */
-@media (max-width: 1080px) {
-  .blog-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (min-width: 901px) {
   .contact-board {
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -3505,9 +3404,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 600px) {
-  .blog-grid {
-    grid-template-columns: 1fr;
-  }
   .stats-strip {
     grid-template-columns: 1fr 1fr;
     max-width: none;

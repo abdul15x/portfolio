@@ -68,7 +68,7 @@ window.addEventListener('resize', onScroll);
 updateScrollUI();
 
 /* ── Active nav section highlighting ── */
-const sections = ['home', 'about', 'experience', 'projects', 'blog', 'contact'];
+const sections = ['home', 'about', 'experience', 'projects', 'contact'];
 const navSectionLinks = nav ? nav.querySelectorAll('.nav-primary a') : [];
 const sectionEls = sections.map(id => document.getElementById(id)).filter(Boolean);
 

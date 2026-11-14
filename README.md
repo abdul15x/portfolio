@@ -84,12 +84,12 @@ Everything flows from these vars — the whole site updates cleanly from these c
 
 | Breakpoint | Layout |
 |---|---|
-| ≥1081px | 2-column hero, alternating project rows, 4-across writing, split contact board (2-column form fields) |
-| 901–1080px | Project rows, writing 2-across, split contact board (2-column form fields); hero stacks below 1025px |
+| ≥1081px | 2-column hero, alternating project rows, split contact board (2-column form fields) |
+| 901–1080px | Project rows, split contact board (2-column form fields); hero stacks below 1025px |
 | 821–900px | Desktop nav, project rows, stacked contact board (2-column form fields) |
 | 721–820px | Hamburger menu, project rows, stacked section headers |
 | 601–720px | Hamburger menu, stacked project cards, 2-column form fields |
-| ≤600px | 2×2 stats, single-column writing, stacked project cards and form fields |
+| ≤600px | 2×2 stats, stacked project cards and form fields |
 | ≤480px | Compact hero profile card, 3+2 filter pills, full-width buttons below 400px |
 
 ### Projects section
