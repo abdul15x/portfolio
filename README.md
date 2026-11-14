@@ -63,13 +63,19 @@ Double-check these placeholders too:
 Edit the `:root` block in `css/style.css` to adjust the design system:
 
 ```css
---accent:#526F91;       /* primary steel blue */
---accent-hover:#415A77; /* darker steel blue for interactions */
---accent-secondary:#8298B1; /* secondary soft steel */
---bg:#F8FAFC;           /* slate-50 background */
---ink:#141C27;          /* slate-900 primary text */
---muted:#64748B;        /* slate-500 secondary text */
---line:#E2E8F0;         /* slate-200 border */
+--accent:#0F766E;          /* primary deep teal */
+--accent-hover:#115E59;    /* darker teal for interactions */
+--accent-deep:#134E4A;     /* dark teal for emphasis */
+--accent-soft:#E6F4F1;     /* subtle teal tint for badges & chips */
+--accent-pale:#F0F9F7;     /* light wash */
+--bg:#F8FAFC;              /* slate-50 background */
+--surface:#FFFFFF;         /* clean card background */
+--ink:#17212B;             /* primary text */
+--ink-soft:#475569;        /* slate-600 body text */
+--muted:#64748B;           /* slate-500 secondary text */
+--line:#E2E8F0;            /* slate-200 border */
+--line-strong:#CBD5E1;     /* slate-300 strong border */
+--focus-ring:rgba(15, 118, 110, 0.22); /* teal focus ring */
 ```
 
 Everything flows from these vars — the whole site updates cleanly from these centralized design tokens.
@@ -92,5 +98,5 @@ Projects run as full-width editorial rows from 721px up: the media panel alterna
 
 ### Contact section
 
-The section opens with a standard heading block, then a two-card contact board. The deep slate panel holds availability, the direct email link, copy/résumé actions, a reply-time note and quick facts; the clean white form card sits beside it. Steel blue appears as a refined accent — highlighting key links, controls, and focus states. The board is side by side from 901px up and stacks below that. Entrance and availability motion is CSS-only and collapses to a static state under `prefers-reduced-motion: reduce`. Printing hides the form, availability chip, action buttons and decorative ring, keeping the heading, email, reply note and facts.
+The section opens with a standard heading block, then a two-card contact board. The deep slate panel holds availability, the direct email link, copy/résumé actions, a reply-time note and quick facts; the clean white form card sits beside it. Deep teal appears as a refined accent — highlighting key links, controls, and focus states. The board is side by side from 901px up and stacks below that. Entrance and availability motion is CSS-only and collapses to a static state under `prefers-reduced-motion: reduce`. Printing hides the form, availability chip, action buttons and decorative ring, keeping the heading, email, reply note and facts.
 

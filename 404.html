@@ -5,19 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex" />
 <title>404 — Page not found · Abdul Moueed Ahmad</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23526F91'/><text x='50' y='68' font-size='58' font-weight='700' font-family='system-ui,sans-serif' text-anchor='middle' fill='white'>A</text></svg>" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text x='50' y='68' font-size='58' font-weight='700' font-family='system-ui,sans-serif' text-anchor='middle' fill='white'>A</text></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #F8FAFC;
-  --ink: #141C27;
+  --ink: #17212B;
   --muted: #64748B;
   --line: #E2E8F0;
   --line-strong: #CBD5E1;
-  --accent: #526F91;
-  --accent-soft: rgba(82, 111, 145, 0.12);
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-soft: #E6F4F1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { height: 100%; }
@@ -50,8 +51,8 @@ body:after {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(82, 111, 145, 0.1), transparent 55%),
-              radial-gradient(circle at 15% 85%, rgba(82, 111, 145, 0.06), transparent 50%);
+  background: radial-gradient(circle at 80% 20%, rgba(15, 118, 110, 0.08), transparent 55%),
+              radial-gradient(circle at 15% 85%, rgba(15, 118, 110, 0.04), transparent 50%);
   pointer-events: none;
   z-index: 0;
 }
@@ -82,7 +83,7 @@ body:after {
   position: absolute;
   inset: 20%;
   border-radius: 50%;
-  border: 2px dashed rgba(82, 111, 145, 0.35);
+  border: 2px dashed rgba(15, 118, 110, 0.35);
   animation: spin 16s linear infinite;
   pointer-events: none;
 }
@@ -169,7 +170,7 @@ p {
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(82, 111, 145, 0.2);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
 }
 .btn.primary {
   background: var(--ink);
@@ -190,7 +191,7 @@ p {
 .orb-1 {
   width: 180px;
   height: 180px;
-  background: radial-gradient(circle, rgba(82, 111, 145, 0.14), transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.12), transparent 70%);
   top: 12%;
   left: 8%;
   animation: float 8s ease-in-out infinite;
@@ -198,7 +199,7 @@ p {
 .orb-2 {
   width: 240px;
   height: 240px;
-  background: radial-gradient(circle, rgba(82, 111, 145, 0.09), transparent 70%);
+  background: radial-gradient(circle, rgba(15, 118, 110, 0.08), transparent 70%);
   bottom: 10%;
   right: 6%;
   animation: float 10s ease-in-out infinite reverse;
@@ -219,8 +220,8 @@ p {
 }
 @keyframes spin { to { transform: rotate(360deg); } }
 @keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(82, 111, 145, 0.18); }
-  50% { box-shadow: 0 0 0 8px rgba(82, 111, 145, 0.06); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18); }
+  50% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0.06); }
 }
 @keyframes starPulse {
   0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }

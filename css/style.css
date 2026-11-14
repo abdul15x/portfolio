@@ -1,18 +1,24 @@
 /* ── DESIGN SYSTEM & TOKENS ──
-   Modern Editorial Engineering
-   Primary Accent: #526F91 (Steel Blue)
+   Deep Teal (#0F766E) + Light Editorial Design
    Typography: Inter (400, 500, 600, 700)
 ── */
 
 :root {
-  /* Surfaces & Backgrounds */
+  /* Brand Colors — Deep Teal */
+  --accent: #0F766E;
+  --accent-hover: #115E59;
+  --accent-deep: #134E4A;
+  --accent-soft: #E6F4F1;
+  --accent-pale: #F0F9F7;
+  
+  /* Background Colors */
   --bg: #F8FAFC;
   --card-bg: #FFFFFF;
   --subtle-bg: #F1F5F9;
   
-  /* Text & Inks */
-  --ink: #141C27;
-  --ink-soft: #334155;
+  /* Text Colors */
+  --ink: #17212B;
+  --ink-soft: #475569;
   --muted: #64748B;
   
   /* Structural Lines & Borders */
@@ -21,13 +27,9 @@
   --white: #FFFFFF;
   --gutter: clamp(16px, 4vw, 24px);
   
-  /* Color System */
-  --accent: #526F91;
-  --accent-hover: #415A77;
-  --accent-soft: rgba(82, 111, 145, 0.12);
-  --accent-subtle: rgba(82, 111, 145, 0.05);
-  --accent-secondary: #8298B1;
-  --data: #526F91;
+  /* Focus & Indicators */
+  --focus-ring: rgba(15, 118, 110, 0.22);
+  --data: #0F766E;
   
   /* Radii */
   --radius-sm: 8px;
@@ -35,11 +37,11 @@
   --radius-lg: 20px;
   --radius-full: 9999px;
   
-  /* Refined Editorial Shadows (Avoiding excessive neo-brutalism) */
-  --shadow-sm: 0 1px 3px rgba(20, 28, 39, 0.05), 0 1px 2px rgba(20, 28, 39, 0.03);
-  --shadow-soft: 0 4px 14px -2px rgba(20, 28, 39, 0.05), 0 2px 4px -1px rgba(20, 28, 39, 0.03);
-  --shadow-md: 0 8px 24px -4px rgba(20, 28, 39, 0.08), 0 3px 6px -2px rgba(20, 28, 39, 0.04);
-  --shadow-lg: 0 16px 36px -6px rgba(20, 28, 39, 0.1), 0 6px 12px -3px rgba(20, 28, 39, 0.04);
+  /* Refined Light Editorial Shadows */
+  --shadow-sm: 0 1px 3px rgba(23, 33, 43, 0.04), 0 1px 2px rgba(23, 33, 43, 0.02);
+  --shadow-soft: 0 4px 14px -2px rgba(23, 33, 43, 0.04), 0 2px 4px -1px rgba(23, 33, 43, 0.02);
+  --shadow-md: 0 8px 24px -4px rgba(23, 33, 43, 0.06), 0 3px 6px -2px rgba(23, 33, 43, 0.03);
+  --shadow-lg: 0 16px 36px -6px rgba(23, 33, 43, 0.08), 0 6px 12px -3px rgba(23, 33, 43, 0.03);
   
   /* Motion & Easing */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -314,7 +316,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(82, 111, 145, 0.2);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
 }
 
 .nav-cta:active, .pill:active {
@@ -332,7 +334,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 14px rgba(82, 111, 145, 0.25);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
 }
 
 /* Mobile Menu Button */
@@ -394,7 +396,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 60% 50% at 85% 45%, rgba(82, 111, 145, 0.08), transparent 70%);
+  background: radial-gradient(ellipse 60% 50% at 85% 45%, rgba(15, 118, 110, 0.06), transparent 70%);
   pointer-events: none;
   z-index: 0;
 }
@@ -445,7 +447,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   height: 7px;
   border-radius: 50%;
   background: var(--accent);
-  box-shadow: 0 0 0 4px rgba(82, 111, 145, 0.18);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18);
   flex-shrink: 0;
   animation: dotPulse 2.4s ease-in-out infinite;
 }
@@ -582,7 +584,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   width: min(88%, 340px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, rgba(82, 111, 145, 0.12), rgba(130, 152, 177, 0.05) 55%, transparent 75%);
+  background: radial-gradient(circle at 40% 35%, rgba(15, 118, 110, 0.1), rgba(15, 118, 110, 0.03) 55%, transparent 75%);
   top: 0;
   right: 0;
   z-index: 0;
@@ -950,8 +952,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   transform: translateY(-2px);
   border-color: var(--accent);
   color: var(--accent);
-  background: var(--accent-subtle);
-  box-shadow: 0 4px 10px rgba(82, 111, 145, 0.12);
+  background: var(--accent-pale);
+  box-shadow: 0 4px 10px rgba(15, 118, 110, 0.1);
 }
 
 /* ── EXPERIENCE SECTION ── */
@@ -1096,7 +1098,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .projects-label .dot {
   width: 6px;
   height: 6px;
-  box-shadow: 0 0 0 3px rgba(82, 111, 145, 0.2);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
 }
 
 .filter-group {
@@ -1124,7 +1126,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .filter-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  background: var(--accent-subtle);
+  background: var(--accent-pale);
 }
 
 .filter-btn.active,
@@ -1132,7 +1134,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   color: #fff;
   border-color: var(--accent);
-  box-shadow: 0 2px 8px rgba(82, 111, 145, 0.25);
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.25);
 }
 
 .project-list {
@@ -1168,10 +1170,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 /* Clean, cohesive palette across project categories */
-.project[data-cat="ai"] { --pj: #526F91; --pj-mark: #8298B1; }
-.project[data-cat="blockchain"] { --pj: #475569; --pj-mark: #64748B; }
-.project[data-cat="mobile"] { --pj: #5B7083; --pj-mark: #7E95A8; }
-.project[data-cat="automation"] { --pj: #3F5774; --pj-mark: #627D9A; }
+.project[data-cat="ai"] { --pj: #0F766E; --pj-mark: #115E59; }
+.project[data-cat="blockchain"] { --pj: #334155; --pj-mark: #475569; }
+.project[data-cat="mobile"] { --pj: #134E4A; --pj-mark: #0F766E; }
+.project[data-cat="automation"] { --pj: #1E293B; --pj-mark: #334155; }
 
 .project:hover {
   transform: translateY(-4px);
@@ -1816,7 +1818,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .project:hover .chips span {
   background: var(--accent-soft);
-  border-color: rgba(82, 111, 145, 0.3);
+  border-color: rgba(15, 118, 110, 0.25);
   color: var(--accent);
 }
 
@@ -2110,7 +2112,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   border-color: var(--accent);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(82, 111, 145, 0.3);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
 }
 
 .contact-panel .copy-email {
@@ -2283,7 +2285,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   outline: none;
   border-color: var(--accent);
   background: #fff;
-  box-shadow: 0 0 0 3px rgba(82, 111, 145, 0.15);
+  box-shadow: 0 0 0 3px var(--focus-ring);
 }
 
 .form-group ::placeholder {
@@ -2321,7 +2323,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 4px 14px rgba(82, 111, 145, 0.25);
+  box-shadow: 0 4px 14px rgba(15, 118, 110, 0.25);
 }
 
 .submit-btn:active {
@@ -2421,7 +2423,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background: var(--accent);
   border-color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(82, 111, 145, 0.3);
+  box-shadow: 0 6px 18px rgba(15, 118, 110, 0.25);
 }
 
 /* ── ANIMATIONS ── */
@@ -2443,8 +2445,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @keyframes dotPulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(82, 111, 145, 0.18); }
-  50% { box-shadow: 0 0 0 7px rgba(82, 111, 145, 0.08); }
+  0%, 100% { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18); }
+  50% { box-shadow: 0 0 0 7px rgba(15, 118, 110, 0.06); }
 }
 
 @keyframes availPulse {
@@ -2453,9 +2455,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @keyframes chainDotAccent {
-  0% { box-shadow: 0 0 0 0 rgba(82, 111, 145, 0.5); }
-  70% { box-shadow: 0 0 0 8px rgba(82, 111, 145, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(82, 111, 145, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4); }
+  70% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(15, 118, 110, 0); }
 }
 
 @keyframes flowTravel {
