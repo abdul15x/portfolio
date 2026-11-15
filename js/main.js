@@ -68,7 +68,7 @@ window.addEventListener('resize', onScroll);
 updateScrollUI();
 
 /* ── Active nav section highlighting ── */
-const sections = ['home', 'about', 'experience', 'projects', 'contact'];
+const sections = ['home', 'about', 'experience', 'projects', 'skills', 'learning', 'contact'];
 const navSectionLinks = nav ? nav.querySelectorAll('.nav-primary a') : [];
 const sectionEls = sections.map(id => document.getElementById(id)).filter(Boolean);
 
@@ -140,6 +140,10 @@ function copyText(text, el) {
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projects = document.querySelectorAll('.project');
 const filterStatus = document.getElementById('filterStatus');
+const statProjectCount = document.getElementById('statProjectCount');
+if (statProjectCount && projects.length) {
+  statProjectCount.textContent = projects.length;
+}
 
 if (filterBtns.length && projects.length) {
   filterBtns.forEach(btn => {
@@ -154,7 +158,8 @@ if (filterBtns.length && projects.length) {
       });
 
       projects.forEach(project => {
-        const show = category === 'all' || project.getAttribute('data-cat') === category;
+        const cats = (project.getAttribute('data-cat') || '').split(/\s+/);
+        const show = category === 'all' || cats.includes(category);
         project.hidden = !show;
         if (show) {
           visible += 1;

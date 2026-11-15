@@ -1326,6 +1326,82 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   box-shadow: 0 4px 10px rgba(15, 118, 110, 0.1);
 }
 
+/* ── ABOUT PERSONAL FOCUS ── */
+.focus-section {
+  margin-top: clamp(28px, 4vw, 40px);
+}
+
+.focus-kicker {
+  font-size: clamp(0.68rem, 1.2vw, 0.74rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: clamp(14px, 2vw, 18px);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.focus-kicker .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+}
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 2vw, 20px);
+}
+
+.focus-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  padding: clamp(18px, 2.5vw, 24px);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.focus-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.focus-card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-pale);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  font-size: 1.05rem;
+}
+
+.focus-card h4 {
+  font-size: clamp(0.96rem, 1.6vw, 1.08rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 6px;
+  letter-spacing: -0.015em;
+}
+
+.focus-card p {
+  font-size: clamp(0.82rem, 1.3vw, 0.88rem);
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+
 /* ── EXPERIENCE SECTION ── */
 .experience {
   background: var(--card-bg);
@@ -2057,6 +2133,264 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   color: var(--muted);
 }
 
+
+/* ── NEW & EXTENDED PROJECT MOCKUPS ── */
+
+/* 1. FestivalMint AI Mockup */
+.mock.festival {
+  gap: clamp(6px, 1.2vw, 9px);
+  justify-content: space-between;
+}
+
+.fest-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fest-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(0.5rem, 1vw, 0.58rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--accent-pale);
+  color: var(--accent);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.fest-match-box {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(6px, 1.2vw, 9px);
+}
+
+.fest-match-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.56rem, 1.1vw, 0.65rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.fest-score {
+  color: var(--accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fest-tier {
+  font-size: clamp(0.48rem, 1vw, 0.54rem);
+  color: var(--muted);
+}
+
+.fest-tech-strip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.fest-pill {
+  font-size: clamp(0.46rem, 0.9vw, 0.52rem);
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--line);
+  color: var(--ink-soft);
+}
+
+.fest-pill.paypal {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.fest-pill.apimatic {
+  background: #FEF3C7;
+  color: #92400E;
+}
+
+/* 2. Clinic Management Mockup */
+.mock.clinic {
+  gap: clamp(6px, 1.2vw, 8px);
+  justify-content: space-between;
+}
+
+.clinic-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(0.5rem, 1vw, 0.58rem);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.clinic-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  background: var(--accent-pale);
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+.clinic-endpoint {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(0.48rem, 1vw, 0.56rem);
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  padding: 4px 6px;
+  border-radius: 4px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+}
+
+.clinic-endpoint .verb {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.clinic-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.clinic-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.48rem, 1vw, 0.54rem);
+  color: var(--muted);
+  border-bottom: 1px dashed var(--line);
+  padding-bottom: 2px;
+}
+
+/* 3. AlgoCheck Mockup */
+.mock.algocheck {
+  gap: clamp(6px, 1.2vw, 8px);
+  justify-content: space-between;
+}
+
+.algo-net-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(0.5rem, 1vw, 0.58rem);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-pale);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.algo-card-box {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(6px, 1.2vw, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.algo-status-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.48rem, 1vw, 0.54rem);
+  color: var(--muted);
+}
+
+.algo-status-line strong {
+  color: var(--ink);
+}
+
+/* 4. BankSol Mockup */
+.mock.banksol {
+  gap: clamp(6px, 1.2vw, 8px);
+  justify-content: space-between;
+}
+
+.banksol-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: clamp(0.5rem, 1vw, 0.58rem);
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-pale);
+  padding: 2px 6px;
+  border-radius: var(--radius-full);
+}
+
+.banksol-ledger {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(6px, 1.2vw, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.banksol-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: clamp(0.46rem, 0.9vw, 0.52rem);
+  color: var(--ink-soft);
+}
+
+/* 5. Updated Truthful BloodChain Mockup */
+.chain-contract-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chain-contract-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: clamp(0.5rem, 1vw, 0.58rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  background: var(--accent-pale);
+  padding: 2px 7px;
+  border-radius: var(--radius-full);
+}
+
+.chain-contract-box {
+  background: #F8FAFC;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: clamp(6px, 1.2vw, 8px);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chain-contract-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(0.48rem, 1vw, 0.54rem);
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+
+.chain-contract-row strong {
+  color: var(--ink);
+}
+
 /* Project Info Text & Layout */
 .project-info {
   display: flex;
@@ -2194,6 +2528,184 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 .project.filter-in {
   animation: fadeIn 0.35s var(--ease-out);
+}
+
+
+/* ── SKILLS & TECHNOLOGIES SECTION ── */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.skill-category-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+}
+
+.skill-category-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.skill-cat-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.skill-cat-title {
+  font-size: clamp(1rem, 1.7vw, 1.15rem);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.skill-cat-badge {
+  font-size: clamp(0.6rem, 1vw, 0.66rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: var(--accent-pale);
+  padding: 3px 8px;
+  border-radius: var(--radius-full);
+}
+
+.skill-cat-desc {
+  font-size: clamp(0.78rem, 1.2vw, 0.84rem);
+  color: var(--muted);
+  margin: 0 0 clamp(14px, 2vw, 18px);
+  line-height: 1.45;
+}
+
+.skill-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.skill-pill {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  font-size: clamp(0.74rem, 1.2vw, 0.8rem);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: background 0.2s, border-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.skill-category-card:hover .skill-pill {
+  border-color: rgba(15, 118, 110, 0.2);
+}
+
+.skill-pill:hover {
+  background: var(--accent-pale);
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* ── BLOCKCHAIN LEARNING & EXPLORATION SECTION ── */
+.learning-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: clamp(16px, 2.5vw, 24px);
+}
+
+.learning-card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(20px, 3vw, 28px);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s var(--ease-spring), border-color 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.learning-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+  box-shadow: var(--shadow-soft);
+}
+
+.learning-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.learning-card h3 {
+  font-size: clamp(1.05rem, 1.8vw, 1.2rem);
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 4px;
+  letter-spacing: -0.015em;
+}
+
+.learning-org {
+  font-size: clamp(0.8rem, 1.3vw, 0.86rem);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.learning-status {
+  font-size: clamp(0.64rem, 1.1vw, 0.7rem);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.learning-status.completed {
+  background: var(--accent-pale);
+  border-color: rgba(15, 118, 110, 0.25);
+  color: var(--accent);
+}
+
+.learning-desc {
+  font-size: clamp(0.85rem, 1.4vw, 0.92rem);
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 clamp(16px, 2.5vw, 20px);
+}
+
+.learning-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.learning-topic {
+  font-size: clamp(0.68rem, 1.1vw, 0.74rem);
+  background: var(--subtle-bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-full);
+  padding: 3px 9px;
+  color: var(--ink-soft);
+  font-weight: 500;
 }
 
 /* ── OPEN SOURCE FOOTPRINT (GITHUB ACTIVITY) ── */
@@ -3243,6 +3755,13 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 1024px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .focus-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
   .hero {
     grid-template-columns: 1fr;
     align-items: start;
@@ -3379,6 +3898,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 }
 
 @media (max-width: 720px) {
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .focus-grid {
+    grid-template-columns: 1fr;
+  }
+  .learning-grid {
+    grid-template-columns: 1fr;
+  }
   .project {
     grid-template-columns: 1fr;
   }
