@@ -4,7 +4,7 @@ Static HTML, CSS and JavaScript. Open `index.html` locally or serve the reposito
 
 ## Publishing
 
-The site uses [the existing Vercel address](https://portfolio-jet-zeta-7iwyihnmdj.vercel.app/) at the domain root. If the production domain changes, update the social metadata, canonical URL, structured data and FormSubmit return URL in `index.html`, along with `robots.txt` and `sitemap.xml`.
+The site uses [the GitHub Pages address](https://abdul15x.github.io/portfolio/) under /portfolio/. If the production domain changes, update the social metadata, canonical URL, structured data and FormSubmit return URL in `index.html`, along with `robots.txt` and `sitemap.xml`.
 
 Deploy the full site from the repository root. After publishing, check the following items.
 

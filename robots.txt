@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://portfolio-jet-zeta-7iwyihnmdj.vercel.app/sitemap.xml
+Sitemap: https://abdul15x.github.io/portfolio/sitemap.xml

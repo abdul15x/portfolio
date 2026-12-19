@@ -8,7 +8,7 @@
 <script>
   if (location.protocol !== 'file:') {
     const base = document.createElement('base');
-    base.href = '/';
+    base.href = location.hostname === 'abdul15x.github.io' ? '/portfolio/' : '/';
     document.head.append(base);
   }
   try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}
