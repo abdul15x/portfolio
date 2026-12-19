@@ -21,6 +21,7 @@ document.getElementById('runRequest').addEventListener('click', () => {
   const examples = {
     ok: 'GET /patients/42\n200 OK\n{"id":42,"name":"Sample Patient"}',
     auth: 'GET /patients/42\n401 Unauthorized\nMissing access token',
+    role: 'GET /patients/42\n403 Forbidden\nRole cannot read patient records',
     missing: 'GET /patients/99\n404 Not Found\nNo matching patient'
   };
   document.getElementById('response').textContent = examples[scenario.value];
@@ -29,12 +30,35 @@ document.getElementById('runRequest').addEventListener('click', () => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-const currentUrl = new URL(location.href);
-if (currentUrl.searchParams.get('sent') === '1') {
-  document.getElementById('sent').textContent = 'Thanks for your message.';
-  currentUrl.searchParams.delete('sent');
-  history.replaceState(null, '', currentUrl);
-}
+const form = document.getElementById('contactForm');
+const message = form.elements.message;
+const statusText = document.getElementById('sent');
+message.addEventListener('input', () => {
+  message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.');
+});
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  if (button.disabled) return;
+  button.disabled = true;
+  statusText.textContent = 'Sending…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST', body: new FormData(form), signal: controller.signal,
+      headers: { Accept: 'application/json' }
+    });
+    if (!response.ok || String((await response.json()).success) !== 'true') throw new Error();
+    statusText.textContent = 'Thanks. The email service accepted your message.';
+    form.reset();
+  } catch {
+    statusText.textContent = 'Sending could not be confirmed. Please email me directly using the address above.';
+  } finally {
+    clearTimeout(timer);
+    button.disabled = false;
+  }
+});
 
 const copy = document.querySelector('.copy-email');
 copy.addEventListener('click', async () => {
@@ -93,7 +117,7 @@ if (menuBtn && nav && navWrap) {
   });
 }
 
-const sections = ['home', 'projects', 'experience', 'about', 'skills', 'opensource', 'contact'];
+const sections = ['home', 'projects', 'experience', 'skills', 'about', 'opensource', 'contact'];
 const navSectionLinks = nav ? nav.querySelectorAll('.nav-primary a') : [];
 const sectionEls = sections.map(id => document.getElementById(id)).filter(Boolean);
 
@@ -150,7 +174,8 @@ if (filterBtns.length && projects.length) {
 
 // Reveal linked work even if a different project category was selected.
 function revealLinkedProject() {
-  const project = document.getElementById(location.hash.slice(1));
+  const id = location.hash.slice(1);
+  const project = document.getElementById(id === 'insidershield' ? 'bti' : id);
   if (!project?.matches('.project')) return;
   if (project.hidden) document.querySelector('[data-cat="all"]').click();
   const study = project.querySelector('details');
@@ -164,6 +189,21 @@ document.querySelectorAll('.work-link').forEach(link => {
   });
 });
 revealLinkedProject();
+
+const picker = document.querySelector('.screen-picker');
+if (picker) {
+  const buttons = picker.querySelectorAll('button');
+  function showScreen(selected) {
+    for (const button of buttons) {
+      const active = button === selected;
+      button.setAttribute('aria-pressed', String(active));
+      document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+    }
+  }
+  buttons.forEach(button => button.addEventListener('click', () => showScreen(button)));
+  showScreen(buttons[0]);
+  picker.hidden = false;
+}
 
 // Keep the profile link available even when one of the activity feeds fails.
 async function getFeed(key, url) {
@@ -187,13 +227,28 @@ async function getFeed(key, url) {
 }
 
 async function loadActivity() {
+  const status = document.getElementById('ghHeatmapSummary');
+  status.textContent = 'Loading GitHub contributions…';
   const feed = await getFeed('calendar', 'https://github-contributions-api.jogruber.de/v4/abdul15x?y=last');
-  if (!Array.isArray(feed?.contributions) || !feed.contributions.length) return;
+  if (!Array.isArray(feed?.contributions) || feed.contributions.length < 364 ||
+      feed.contributions.some(day => !Number.isInteger(day?.count) || !Number.isFinite(Date.parse(day.date)))) {
+    status.textContent = 'Activity unavailable. View contributions on my GitHub profile.';
+    return;
+  }
   const grid = document.getElementById('ghHeatmapGrid');
   const days = feed.contributions.slice(-364);
   const count = days.reduce((sum, day) => sum + day.count, 0);
   const summary = count.toLocaleString() + ' contributions in the last 52 weeks';
-  document.getElementById('ghHeatmapSummary').textContent = summary;
+  status.textContent = summary;
+  const months = document.getElementById('months');
+  for (let week = 0; week < 49; week++) {
+    const date = new Date(days[week * 7].date);
+    if (date.getUTCDate() > 7) continue;
+    const label = document.createElement('span');
+    label.style.gridColumn = String(week + 1);
+    label.textContent = date.toLocaleString('en', {month:'short', timeZone:'UTC'});
+    months.append(label);
+  }
   grid.setAttribute('aria-label', summary);
   for (const day of days) {
     const cell = document.createElement('div');
@@ -202,7 +257,15 @@ async function loadActivity() {
     cell.title = day.date + ' · ' + day.count + (day.count === 1 ? ' contribution' : ' contributions');
     grid.append(cell);
   }
-  document.querySelector('.activity').hidden = false;
+  document.querySelector('.calendar').hidden = false;
 }
 
-loadActivity();
+const activity = document.querySelector('.activity');
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries[0].isIntersecting) return;
+    observer.disconnect();
+    loadActivity();
+  }, { rootMargin:'500px' });
+  observer.observe(activity);
+} else loadActivity();

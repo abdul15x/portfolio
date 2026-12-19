@@ -4,14 +4,15 @@ Static HTML, CSS and JavaScript. Open `index.html` locally or serve the reposito
 
 ## Publishing
 
-The site uses [the GitHub Pages address](https://abdul15x.github.io/portfolio/) under /portfolio/. If the production domain changes, update the social metadata, canonical URL, structured data and FormSubmit return URL in `index.html`, along with `robots.txt` and `sitemap.xml`.
+GitHub Pages publishes the repository root from `main` to [the portfolio](https://abdul15x.github.io/portfolio/). Commit the site files including `festivalmint.jpg`, push to `origin main` and check the Pages workflow in Actions. No environment variables or build commands are required. If the production address changes, update the metadata in `index.html`, the base path in `404.html`, `robots.txt` and `sitemap.xml`.
 
-Deploy the full site from the repository root. After publishing, check the following items.
+Include all five `bti-*.png` files and `festivalmint.jpg` in the published files. After publishing, check the following items.
 
 - Open the homepage, follow the project links and download `resume.pdf`.
+- Open `/portfolio/#bti` and verify the case study expands and the explanation screenshot opens at full size.
 - Visit a missing path such as `/test/missing` to check the error page and return links.
-- Verify `/robots.txt`, `/sitemap.xml` and `/og-image.png` on the production domain.
-- Submit a test message through the contact form. Complete any FormSubmit activation steps and confirm the message reaches the inbox. The return page alone cannot confirm delivery.
+- Check `sitemap.xml` and `og-image.png` under the project path. Crawlers read robots.txt at the host root, outside this project path.
+- Activate FormSubmit from the recipient inbox. The JavaScript form uses the AJAX endpoint and the HTML form provides a standard POST fallback. Verify delivery in the inbox after activation. Provider acceptance alone cannot confirm delivery.
 
 ## Maintenance
 

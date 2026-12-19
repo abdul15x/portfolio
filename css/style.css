@@ -84,11 +84,13 @@ svg { display:block }
 
 /* Introduction */
 .hero { display:grid; grid-template-columns: 61% 39%; align-items:center; padding-bottom:38px }
-.hero-copy { padding:50px 0 24px }
+.hero-copy { padding:40px 0 16px }
 .role,.label { font:500 .83rem/1.5 var(--mono); color:var(--accent) }
-.role { font-size:1rem; font-weight:600 }
+.role { font-weight:600; font-size:clamp(.88rem,1.4vw,1.04rem); font-family:inherit; color:var(--accent); text-wrap:balance }
+.availability { display:flex; align-items:baseline; gap:10px; margin-top:15px; font-size:.91rem; font-weight:500; color:var(--ink); text-wrap:pretty }
+.availability::before { content:""; flex:none; width:8px; height:8px; background:var(--accent); border-radius:50% }
 h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing:-.048em; line-height:.99 }
-.intro { font-size:clamp(1rem,1.5vw,1.12rem); max-width:49ch }
+.intro { font-size:clamp(1rem,1.5vw,1.12rem); max-width:55ch; text-wrap:pretty }
 .hero-actions,.social,.contact-links,.run { display:flex; align-items:center; flex-wrap:wrap; gap:12px }
 .hero-actions { margin-top:26px }
 .pill,#runRequest {
@@ -141,7 +143,7 @@ h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: min(340px, 100%);
+  width: min(90%, 296px);
 }
 
 /* ── FABRIC LANYARD & SILVER CLASP ── */
@@ -296,7 +298,6 @@ h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing
   flex-direction: column;
   gap: 11px;
   overflow: hidden;
-  transition: box-shadow 0.25s var(--ease-out), border-color 0.2s;
 }
 
 /* Card punch hole slot */
@@ -616,14 +617,6 @@ h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing
   pointer-events: none;
 }
 
-.badge-assembly:hover .id-card {
-  box-shadow:
-    0 2px 4px rgba(0, 0, 0, 0.04),
-    0 14px 28px -2px rgba(0, 0, 0, 0.08),
-    0 28px 56px -8px rgba(0, 0, 0, 0.14);
-  border-color: var(--line-strong);
-}
-
 /* The university card keeps its printed colors in both themes. */
 .art {
   --ink:#162421; --muted:#495d56; --ink-soft:#374b44; --bg:#dce4e2;
@@ -632,12 +625,6 @@ h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing
   color:var(--ink);
 }
 .art-stage { min-width:0; padding:0 0 12px }
-.badge-assembly { width:min(90%,296px); transform-origin:50% 0; transform:rotate(3deg); transition:transform .4s }
-.badge-assembly:is(:hover,:focus-within) { transform:none }
-@media(prefers-reduced-motion:no-preference) {
-  .badge-assembly { animation:swing 1.4s ease-out }
-  @keyframes swing { 0% {transform:rotate(-5deg)} 40% {transform:rotate(6deg)} 75% {transform:rotate(2deg)} }
-}
 
 /* Work and experience */
 .section { padding:clamp(42px,5vw,68px) 0; border-top:1px solid var(--line) }
@@ -647,9 +634,9 @@ h1 { margin:22px 0; font-size:min(7.4vw,5.7rem); font-weight:700; letter-spacing
 .filter-btn { padding:0 12px; color:var(--muted); font-size:.86rem; font-weight:500; min-height:44px; border-radius:6px }
 .filter-btn:hover { color:var(--accent); background:var(--wash) }
 .filter-btn[aria-pressed=true] { background:var(--ink); color:var(--bg) }
-.project-list .project,.split { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(28px,6vw,88px) }
+.project-list .project,.split,.study-row { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:clamp(28px,6vw,88px) }
 .project-list .project { padding:34px 0; border-top:1px solid var(--line) }
-.label { display:block; margin-bottom:10px }
+.label { display:block; text-wrap:balance; margin-bottom:10px }
 .stack,.org,.credential { color:var(--muted); font-size:.92rem; margin-top:12px }
 .org { color:var(--accent); margin:6px 0 12px }
 .split p+p,details p+p { margin-top:14px }
@@ -663,6 +650,58 @@ summary::before { content:"+"; color:var(--accent); font:600 1.1rem var(--mono) 
 details[open] summary::before { content:"−" }
 summary::-webkit-details-marker { display:none }
 details p { font-size:.96rem }
+.flow { display:flex; flex-wrap:wrap; gap:8px 12px; padding:14px 0; list-style:none; font:500 .84rem/1.6 var(--mono); color:var(--accent); border-block:1px solid var(--line) }
+.flow li:not(:last-child)::after { content:" →"; color:var(--muted) }
+.preview { display:block; margin-top:16px; width:100%; height:auto; border:1px solid var(--line) }
+details h4 { margin-top:20px }
+/* Keep the case study aligned with the project columns when expanded. */
+.project-list #bti { row-gap:0 }
+.case-study { grid-column:1 / -1; margin-top:12px }
+.case-study summary { color:var(--accent) }
+.study-row { padding-block:26px; border-top:1px solid var(--line) }
+.study-row:last-child { padding-bottom:0 }
+.study-row h4 { margin:0 0 12px; text-wrap:pretty }
+.study-row figure,.pipeline { margin:0 }
+.study-row figure a { display:block; cursor:zoom-in }
+.study-row img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px }
+.study-row figcaption { font-size:.84rem; color:var(--muted); margin-top:8px }
+.screen-picker { display:grid; margin-top:20px; border-top:1px solid var(--line) }
+.screen-picker button { display:flex; align-items:center; justify-content:space-between; min-height:46px; padding:6px 12px; border-bottom:1px solid var(--line); font-size:.92rem }
+.screen-picker button:hover { text-decoration:underline }
+.screen-picker [aria-pressed=true] { background:var(--wash) }
+.screen-picker [aria-pressed=true]::after { content:"→" }
+.gallery img { aspect-ratio:3/2; object-fit:contain; background:#f7f9fb }
+.no-js .gallery figure + figure { margin-top:20px }
+@media(max-width:960px) {
+  .screen-picker { grid-template-columns:1fr 1fr }
+  .screen-picker button { font-size:.85rem; padding-inline:6px }
+  .screen-picker [aria-pressed=true]::after { content:"↓" }
+}
+.study-row .risk-weights { margin-top:22px; font-size:.86rem; font-variant-numeric:tabular-nums }
+.risk-weights figcaption { color:var(--ink); font-weight:600 }
+.risk-weights ul { list-style:none; margin:8px 0 0; padding:0 }
+.risk-weights li { display:grid; grid-template-columns:9em 1fr 2.5em; gap:10px; align-items:center; padding:3px 0 }
+.risk-weights meter { width:100%; min-width:0; height:12px; background:none; border:none }
+.risk-weights meter::-webkit-meter-bar { background:var(--line); border:0 }
+.risk-weights meter::-webkit-meter-optimum-value { background:var(--accent) }
+.risk-weights meter::-moz-meter-bar { background:var(--accent) }
+.pipeline { list-style:decimal-leading-zero; padding-left:2rem; font-size:.95rem }
+.pipeline li { padding-left:6px }
+.pipeline li + li { margin-top:14px }
+.pipeline li::marker { color:var(--accent); font:600 .84rem var(--mono) }
+.pipeline strong { display:block; color:var(--ink) }
+.study-row table { width:100%; border-collapse:collapse; margin-bottom:16px; font-size:.91rem; font-variant-numeric:tabular-nums; line-height:1.45 }
+.study-row caption { text-align:left; color:var(--accent); font:500 .83rem/1.5 var(--mono); margin-bottom:10px }
+.study-row :is(th,td) { border-bottom:1px solid var(--line); padding:9px 6px; text-align:right }
+.study-row th { font-weight:600; color:var(--ink) }
+.study-row th:first-child { text-align:left; padding-left:0 }
+.study-row thead { background:var(--wash) }
+.study-row thead th:first-child { padding-left:6px }
+.split p .work-link { display:inline; font-size:inherit; padding:0; margin:0 }
+@media(max-width:960px) {
+  .study-row { grid-template-columns:minmax(0,1fr); gap:18px }
+}
+.source:has(+ .source) { margin-inline-end:12px }
 .sandbox { margin-top:20px; border:1px solid var(--line); padding:18px; border-radius:8px; background:var(--surface) }
 .run { margin:10px 0; gap:8px }
 .run select { flex:1; min-width:min(100%,180px) }
@@ -677,8 +716,13 @@ dl > div+div { border-top:1px solid var(--line); margin-top:14px; padding-top:14
 dt { font-weight:600 }
 
 /* GitHub */
-.activity { font-size:.95rem; padding-bottom:22px }
-#ghHeatmapGrid { display:grid; grid-template-rows:repeat(7,1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:clamp(1px,.24vw,4px); margin-top:18px }
+.activity { min-height:clamp(140px,12vw + 88px,224px); font-size:.95rem; padding-bottom:22px }
+#months { display:grid; grid-template-columns:repeat(52,minmax(0,1fr)); font-size:.78rem; color:var(--muted); margin-top:12px }
+#months span { min-width:0; white-space:nowrap }
+.legend { display:flex; align-items:center; justify-content:end; gap:5px; font-size:.8rem; margin-top:10px }
+.legend i { width:12px }
+@media(max-width:700px) { #months span:nth-child(even) { display:none } }
+#ghHeatmapGrid { display:grid; grid-template-rows:repeat(7,1fr); grid-auto-flow:column; grid-auto-columns:1fr; gap:clamp(1px,.24vw,4px); margin-top:6px }
 .gh-cell { aspect-ratio:1; border-radius:2px; background:var(--line) }
 .gh-cell[data-level="1"] { background:#9ed7bb }
 .gh-cell[data-level="2"] { background:#59b895 }
@@ -714,6 +758,7 @@ textarea { resize:vertical }
   .id-card { padding:12px; gap:9px }
   .univ-sub { font-size:.62rem }
   .card-meta-table { display:none }
+  .hero > :last-child { align-self:start }
   .hero { grid-template-columns:59% 41% }
   .hero-actions .pill { padding-inline:16px }
   .section-head { margin-bottom:20px }
@@ -743,12 +788,12 @@ textarea { resize:vertical }
   .hero,.project-list .project,.split { grid-template-columns:minmax(0,1fr) }
   .hero { gap:20px; padding-bottom:26px }
   .hero h1 { font-size:min(12.05vw,4.3rem); margin:16px 0 }
-  .role { font-size:.92rem }
+  .role { font-size:clamp(.8rem,3.95vw,1rem) }
   .hero-actions { margin-top:20px }
   .social { margin-top:10px }
   .social span { margin-left:6px; padding-left:10px; font-size:.8rem }
   .art-stage { padding:0; max-width:380px }
-  .badge-assembly { transform:none; animation:none; width:min(100%,350px) }
+  .badge-assembly { width:min(100%,350px) }
   .badge-lanyard { display:none }
   .id-card { width:100%; display:grid; grid-template-columns:32% 1fr; gap:10px 14px; padding:12px; border-radius:12px; box-shadow:0 5px 12px #12282012 }
   .card-header { grid-column:1/-1; padding-bottom:8px }
@@ -758,6 +803,11 @@ textarea { resize:vertical }
   .card-role-line { justify-content:start; gap:2px; flex-direction:column; align-items:start }
   .card-photo-zone .portrait-media { aspect-ratio:1; border-radius:6px }
   .project-list .project { gap:14px; padding:24px 0 }
+  .project-list #bti { row-gap:14px }
+  .case-study { margin-top:-8px }
+  .study-row { padding-block:20px }
+  .study-row table { font-size:.85rem }
+  .study-row :is(th,td) { padding-inline:3px }
   .split { gap:24px }
   .section { padding-block:34px }
   .stack { margin-top:8px }
