@@ -1,19 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#F8FAFC"/><stop offset="100%" stop-color="#F1F5F9"/></linearGradient></defs>
-<rect width="1200" height="630" fill="url(#bg)"/>
-<ellipse cx="980" cy="140" rx="260" ry="200" fill="rgba(15,118,110,0.12)" transform="rotate(-15 980 140)"/>
-<circle cx="980" cy="340" r="200" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="6 8"/>
-<circle cx="980" cy="140" r="10" fill="#0F766E"/>
-<rect x="80" y="120" width="60" height="6" rx="3" fill="#0F766E"/>
-<text x="80" y="170" font-family="Inter,system-ui,sans-serif" font-size="18" font-weight="600" letter-spacing="3" fill="#64748B">PORTFOLIO · 2026</text>
-<text x="80" y="290" font-family="Inter,system-ui,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#17212B">Abdul Moueed</text>
-<text x="80" y="380" font-family="Inter,system-ui,sans-serif" font-size="84" font-weight="700" letter-spacing="-3" fill="#17212B">Ahmad<tspan fill="#0F766E">.</tspan></text>
-<text x="80" y="450" font-family="Inter,system-ui,sans-serif" font-size="26" font-weight="400" fill="#64748B">Building ideas into real things.</text>
-<g font-family="Inter,system-ui,sans-serif" font-size="17" font-weight="500" fill="#17212B">
-<rect x="80" y="500" width="110" height="42" rx="21" fill="#fff" stroke="#E2E8F0"/><text x="100" y="527">Java</text>
-<rect x="200" y="500" width="180" height="42" rx="21" fill="#fff" stroke="#E2E8F0"/><text x="220" y="527">Spring Boot</text>
-<rect x="390" y="500" width="120" height="42" rx="21" fill="#fff" stroke="#E2E8F0"/><text x="410" y="527">AI / ML</text>
-<rect x="520" y="500" width="160" height="42" rx="21" fill="#fff" stroke="#E2E8F0"/><text x="540" y="527">Blockchain</text>
-</g>
-<rect x="0" y="624" width="1200" height="6" fill="#0F766E"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title">
+  <title id="title">Abdul Moueed Ahmad, Backend Developer</title>
+  <rect width="1200" height="630" fill="#fafaf7"/>
+  <g font-family="Segoe UI,Arial,sans-serif" fill="#172725">
+    <path stroke="#00675b" stroke-width="5" d="M82 102h62"/>
+    <text x="166" y="111" fill="#00675b" font-size="31" font-weight="600">Backend developer</text>
+    <text x="74" y="277" font-size="130" font-weight="700" letter-spacing="-6">Abdul Moueed</text>
+    <text x="74" y="406" font-size="130" font-weight="700" letter-spacing="-6">Ahmad<tspan fill="#00675b">.</tspan></text>
+    <path stroke="#bccdc6" stroke-width="2" d="M82 484h1036"/>
+    <g font-size="30" fill="#394946">
+      <text x="82" y="559">Java · Spring Boot · REST APIs</text>
+      <text x="1118" y="559" text-anchor="end">Islamabad, Pakistan</text>
+    </g>
+  </g>
 </svg>

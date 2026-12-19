@@ -1,7 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /404.html
-Disallow: /resume.html
 
-Sitemap: https://YOUR_DOMAIN.com/sitemap.xml
-
+Sitemap: https://portfolio-jet-zeta-7iwyihnmdj.vercel.app/sitemap.xml

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="theme-color" content="#F8FAFC" />
-<title>Abdul Moueed Ahmad — Résumé</title>
+<meta name="theme-color" content="#fafaf7" />
+<title>Abdul Moueed Ahmad | Résumé</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,18 +12,18 @@
 :root {
   --ink: #17212B;
   --ink-soft: #475569;
-  --muted: #64748B;
+  --muted: #536562;
   --line: #E2E8F0;
   --line-strong: #CBD5E1;
   --bg: #FFFFFF;
-  --accent: #0F766E;
+  --accent: #00675b;
   --accent-hover: #115E59;
   --accent-soft: #E6F4F1;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 15px; }
 body {
-  background: #F8FAFC;
+  background: #fafaf7;
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -438,14 +438,34 @@ section {
   .edu-right { text-align: left; padding-top: 0; }
   .foot { flex-direction: column; align-items: flex-start; gap: 4px; }
 }
+.contact-block { overflow-wrap:anywhere }
+@media screen {
+  .proj p, .summary, .exp-body ul, .skill-values, .contact-block, .edu-left p { font-size:.94rem }
+  .proj h4, .exp-body h3, .edu-left h3 { font-size:1.06rem }
+  .proj .stack, .exp-meta, .skill-label, .exp-body .org { font-size:.82rem }
+  .sec-title { font-size:.9rem }
+  .proj .badge { font-size:.7rem }
+  .name { font-size:clamp(1.65rem,4vw,2.05rem) }
+}
+@media screen and (max-width:400px) {
+  .skill-row { flex-wrap:wrap; grid-template-columns:1fr }
+  .skill-values { overflow-wrap:anywhere }
+}
+@media print {
+  .page { padding:10mm 13mm }
+  .name { font-size:21pt }
+  .summary, .exp-body ul, .proj p, .skill-values { font-size:9.25pt }
+  .proj h4, .exp-body h3 { font-size:10pt }
+  .proj .stack, .exp-meta, .skill-label { font-size:8pt }
+}
 </style>
 </head>
 <body>
 <div class="page" role="document">
   <header>
     <div>
-      <div class="name">Abdul Moueed<span>.</span></div>
-      <div class="role">BSCS Student · Software Developer · Backend · AI &amp; Blockchain</div>
+      <div class="name">Abdul Moueed Ahmad<span>.</span></div>
+      <div class="role">Backend Developer · Java and Spring Boot</div>
     </div>
     <div class="contact-block">
       <div><span class="icon">✉</span><a href="mailto:abdulmoueedahmad@gmail.com">abdulmoueedahmad@gmail.com</a></div>
@@ -456,22 +476,30 @@ section {
   </header>
   <section>
     <div class="sec-title"><span class="num">01</span> Profile</div>
-    <p class="summary">Computer science student and aspiring backend developer with hands-on experience in <strong>Java, Spring Boot, and REST APIs</strong>. Building projects across AI and blockchain while studying how systems work behind the scenes. Focused on writing clean, testable code and shipping small, working versions before adding scope.</p>
+    <p class="summary">Computer science student at Air University, graduating in 2027. Built REST APIs for a clinic management system during an internship at Stella Technology. Currently studying how to explain unusual account activity to security analysts.</p>
   </section>
   <section>
     <div class="sec-title"><span class="num">02</span> Experience</div>
     <div class="exp">
       <div class="exp-item">
-        <div class="exp-meta">Jul 2026 — Sep 2026<span class="tag">Completed</span></div>
+        <div class="exp-meta">Jul to Sep 2026</div>
         <div class="exp-body">
           <h3>Software Development Intern</h3>
           <div class="org">Stella Technology Pvt. <span>· Islamabad, PK</span></div>
           <ul>
-            <li>Engineered REST API endpoints and backend CRUD services using Java and Spring Boot.</li>
-            <li>Integrated MongoDB for persistent healthcare data storage and document modeling.</li>
-            <li>Implemented DTO validation, global exception handling, and service-layer error handling.</li>
-            <li>Configured Spring Security with BCrypt password hashing and JWT-based session security.</li>
-            <li><strong>Internship Project:</strong> Built the <em>Clinic Management System</em> focusing on patient management, appointment scheduling, and secure RESTful endpoints.</li>
+            <li>Built Spring Boot APIs for patient records, appointments and prescriptions.</li>
+            <li>Modeled clinic data in MongoDB and added request validation and shared error handling.</li>
+            <li>Used Spring Security for role checks, JWT for authentication and BCrypt for password hashing.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exp-item">
+        <div class="exp-meta">2025</div>
+        <div class="exp-body">
+          <h3>Algorand Fellow</h3>
+          <div class="org">Algorand Foundation <span>· Remote</span></div>
+          <ul>
+            <li>Built AlgoCheck with the Algorand JavaScript SDK and Pera Wallet to inspect TestNet accounts and sign transactions.</li>
           </ul>
         </div>
       </div>
@@ -481,16 +509,16 @@ section {
     <div class="sec-title"><span class="num">03</span> Selected Projects</div>
     <div class="projects">
       <div class="proj"><h4>InsiderShield AI <span class="badge">In dev</span></h4><p>Explainable AI for detecting unusual user behavior and investigating insider threats.</p><div class="stack">Python<span>·</span>FastAPI<span>·</span>XAI</div></div>
-      <div class="proj"><h4>BloodChain <span class="badge">Prototype</span></h4><p>Blockchain-based blood donation platform with transparent campaigns and verifiable participation.</p><div class="stack">Algorand<span>·</span>Next.js<span>·</span>Pera</div></div>
-      <div class="proj"><h4>Qadam <span class="badge">Concept</span></h4><p>Gamified fitness app that turns walking into friendly competition with step goals and territory claiming.</p><div class="stack">Kotlin<span>·</span>Android<span>·</span>Gamification</div></div>
-      <div class="proj"><h4>n8n AI Workflows <span class="badge">Experiment</span></h4><p>Automation flows connecting AI tools, Telegram, Google Sheets, and messaging services.</p><div class="stack">n8n<span>·</span>OpenAI<span>·</span>Webhooks</div></div>
+      <div class="proj"><h4><a href="https://github.com/abdul15x/FESTIVALMINT">FestivalMint AI</a></h4><p>Matches campus events with sponsors and drafts editable sponsorship packages.</p><div class="stack">TypeScript<span>·</span>Next.js<span>·</span>Gemini</div></div>
+      <div class="proj"><h4><a href="https://github.com/abdul15x/BankSol">BankSol</a></h4><p>Connect a wallet and deposit or withdraw test ETH on Sepolia.</p><div class="stack">React<span>·</span>ethers.js<span>·</span>MetaMask</div></div>
+      <div class="proj"><h4>n8n workflows <span class="badge">Experiment</span></h4><p>Connect Telegram messages to Google Sheets and the OpenAI API.</p><div class="stack">n8n<span>·</span>OpenAI<span>·</span>Webhooks</div></div>
     </div>
   </section>
   <section>
     <div class="sec-title"><span class="num">04</span> Technical Skills</div>
     <div class="skills">
       <div class="skill-row"><div class="skill-label">Languages</div><div class="skill-values">Java · Python · TypeScript · Kotlin · SQL</div></div>
-      <div class="skill-row"><div class="skill-label">Backend</div><div class="skill-values">Spring Boot · REST APIs · FastAPI · PostgreSQL</div></div>
+      <div class="skill-row"><div class="skill-label">Backend</div><div class="skill-values">Spring Boot · REST APIs · FastAPI · MongoDB</div></div>
       <div class="skill-row"><div class="skill-label">Frontend</div><div class="skill-values">Next.js · React · HTML/CSS · Tailwind</div></div>
       <div class="skill-row"><div class="skill-label">Blockchain &amp; AI</div><div class="skill-values">Algorand · Smart Contracts · n8n · OpenAI</div></div>
       <div class="skill-row"><div class="skill-label">Tools</div><div class="skill-values">Git · GitHub · Postman · Linux CLI</div></div>
@@ -506,13 +534,12 @@ section {
   </section>
   <div class="foot">
     <div>Abdul Moueed Ahmad · Résumé</div>
-    <div>Updated <span id="updated">2026</span> <span class="accent">✦</span></div>
+    <div>Updated December 2026</div>
   </div>
 </div>
 <button class="print-btn" onclick="window.print()" aria-label="Print or save résumé as PDF">
   <svg class="print-btn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
   <span class="print-btn-text">Print / Save as PDF</span>
 </button>
-<script>document.getElementById('updated').textContent = new Date().toLocaleDateString('en', {month:'short', year:'numeric'});</script>
 </body>
 </html>

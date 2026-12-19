@@ -1,263 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="robots" content="noindex" />
-<title>404 — Page not found · Abdul Moueed Ahmad</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230F766E'/><text x='50' y='68' font-size='58' font-weight='700' font-family='system-ui,sans-serif' text-anchor='middle' fill='white'>A</text></svg>" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #F8FAFC;
-  --ink: #17212B;
-  --muted: #64748B;
-  --line: #E2E8F0;
-  --line-strong: #CBD5E1;
-  --accent: #0F766E;
-  --accent-hover: #115E59;
-  --accent-soft: #E6F4F1;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { height: 100%; }
-body {
-  min-height: 100vh;
-  min-height: 100svh;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  font-feature-settings: "ss01", "cv11";
-  display: grid;
-  place-items: center;
-  padding: clamp(72px, 10vh, 96px) 24px 40px;
-  position: relative;
-  overflow-x: hidden;
-}
-body:before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image: radial-gradient(circle, var(--ink) 1px, transparent 1px);
-  background-size: 24px 24px;
-  opacity: 0.04;
-  pointer-events: none;
-  z-index: 0;
-}
-body:after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(15, 118, 110, 0.08), transparent 55%),
-              radial-gradient(circle at 15% 85%, rgba(15, 118, 110, 0.04), transparent 50%);
-  pointer-events: none;
-  z-index: 0;
-}
-.card {
-  position: relative;
-  z-index: 1;
-  max-width: 620px;
-  width: 100%;
-  text-align: center;
-}
-.big {
-  font-size: clamp(7rem, 28vw, 15rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 0.85;
-  color: var(--ink);
-  margin-bottom: clamp(16px, 3vw, 26px);
-  position: relative;
-  display: inline-block;
-}
-.big .zero {
-  color: var(--accent);
-  display: inline-block;
-  position: relative;
-}
-.big .zero:before {
-  content: "";
-  position: absolute;
-  inset: 20%;
-  border-radius: 50%;
-  border: 2px dashed rgba(15, 118, 110, 0.35);
-  animation: spin 16s linear infinite;
-  pointer-events: none;
-}
-.big .zero:after {
-  content: "✦";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-size: 0.22em;
-  font-weight: 600;
-  color: #fff;
-  animation: starPulse 3s ease-in-out infinite;
-  pointer-events: none;
-}
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid var(--line);
-  border-radius: 99px;
-  padding: 6px 14px;
-  font-size: 0.72rem;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  background: #fff;
-  margin-bottom: clamp(14px, 3vw, 20px);
-  box-shadow: 0 1px 3px rgba(20, 28, 39, 0.05);
-}
-.eyebrow .dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2.4s ease-in-out infinite;
-}
-h1 {
-  font-size: clamp(1.4rem, 4vw, 2.2rem);
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
-  margin-bottom: clamp(10px, 2vw, 14px);
-  text-wrap: balance;
-  color: var(--ink);
-}
-h1 span {
-  color: var(--accent);
-}
-p {
-  font-size: clamp(0.92rem, 1.6vw, 1rem);
-  line-height: 1.65;
-  color: var(--muted);
-  max-width: 440px;
-  margin: 0 auto clamp(20px, 4vw, 28px);
-  text-wrap: pretty;
-}
-.actions {
-  display: flex;
-  gap: 12px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 99px;
-  border: 1px solid var(--line-strong);
-  font-size: 0.88rem;
-  font-weight: 500;
-  text-decoration: none;
-  color: var(--ink);
-  background: #fff;
-  transition: transform 0.2s, background 0.2s, box-shadow 0.2s, border-color 0.2s, color 0.2s;
-  box-shadow: 0 1px 3px rgba(20, 28, 39, 0.04);
-}
-.btn:hover {
-  transform: translateY(-2px);
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
-}
-.btn.primary {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: #fff;
-}
-.btn.primary:hover {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-.float-orb {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(2px);
-}
-.orb-1 {
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.12), transparent 70%);
-  top: 12%;
-  left: 8%;
-  animation: float 8s ease-in-out infinite;
-}
-.orb-2 {
-  width: 240px;
-  height: 240px;
-  background: radial-gradient(circle, rgba(15, 118, 110, 0.08), transparent 70%);
-  bottom: 10%;
-  right: 6%;
-  animation: float 10s ease-in-out infinite reverse;
-}
-.brand {
-  position: absolute;
-  top: 24px;
-  left: 24px;
-  font-weight: 700;
-  font-size: 1.25rem;
-  letter-spacing: -0.04em;
-  text-decoration: none;
-  color: var(--ink);
-  z-index: 10;
-}
-.brand span {
-  color: var(--accent);
-}
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.18); }
-  50% { box-shadow: 0 0 0 8px rgba(15, 118, 110, 0.06); }
-}
-@keyframes starPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-}
-@keyframes float {
-  0%, 100% { transform: translateY(0) translateX(0); }
-  50% { transform: translateY(-16px) translateX(8px); }
-}
-@media (max-width: 480px) {
-  body { padding: 64px 18px 32px; }
-  .big { font-size: clamp(5.5rem, 32vw, 8.5rem); }
-  .actions .btn { width: 100%; justify-content: center; }
-  .brand { top: 16px; left: 16px; font-size: 1.1rem; }
-}
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Page not found | Abdul Moueed Ahmad</title>
+<script>
+  if (location.protocol !== 'file:') {
+    const base = document.createElement('base');
+    base.href = '/';
+    document.head.append(base);
   }
-}
+  try { document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light'; } catch {}
+</script>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  main { min-height:100svh; display:grid; align-content:center; justify-items:start; padding-block:2rem }
+  h1 { font-size:clamp(2.4rem,8vw,5rem) }
 </style>
 </head>
 <body>
-<a class="brand" href="index.html" aria-label="Abdul Moueed Ahmad — home">AM<span>·</span></a>
-<div class="float-orb orb-1" aria-hidden="true"></div>
-<div class="float-orb orb-2" aria-hidden="true"></div>
-<main class="card">
-  <div class="big" aria-hidden="true">4<span class="zero">0</span>4</div>
-  <div class="eyebrow"><span class="dot"></span>Page not found</div>
-  <h1>This page took a <span>wrong turn</span>.</h1>
-  <p>The URL you followed doesn't exist — maybe it was renamed, moved, or never built. Let's get you back on track.</p>
-  <div class="actions">
-    <a class="btn primary" href="index.html">← Back to portfolio</a>
-    <a class="btn" href="index.html#projects">Browse projects ↗</a>
+<main class="wrap">
+  <p class="role">404</p>
+  <h1>Page not found</h1>
+  <p>Check the address or return to Abdul Moueed Ahmad’s portfolio.</p>
+  <div class="hero-actions">
+    <a class="pill primary" href="index.html">Home</a>
+    <a class="pill" href="index.html#projects">Projects</a>
   </div>
 </main>
 </body>
