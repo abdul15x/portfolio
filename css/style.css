@@ -706,6 +706,8 @@ details h4 { margin-top:20px }
 .run { margin:10px 0; gap:8px }
 .run select { flex:1; min-width:min(100%,180px) }
 pre { margin:14px 0 0; color:#b2efd5; background:#142b27; padding:16px; border-radius:6px; font: .83rem/1.7 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere }
+.workflow-preview { display:block; margin-top:16px; cursor:zoom-in }
+.workflow-preview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px }
 .archive { padding-top:22px }
 .archive h3 { font-size:1.4rem; margin-bottom:22px }
 .archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 56px }
