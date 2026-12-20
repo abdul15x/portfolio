@@ -8,6 +8,7 @@ GitHub Pages publishes the repository root from `main` to [the portfolio](https:
 
 Include all five `bti-*.png` files and `festivalmint.jpg` in the published files. After publishing, check the following items.
 
+- Open `/portfolio/#n8n` over HTTP and test the inline reader and download. Publish `js/pdf-reader.js`, `n8n-walkthrough.pdf` and `vendor/pdfjs/` together. The reader uses the minified browser and worker modules from pdfjs-dist 5.4.624 with their Apache 2.0 license.
 - Open the homepage, follow the project links and download `resume.pdf`.
 - Open `/portfolio/#bti` and verify the case study expands and the explanation screenshot opens at full size.
 - Visit a missing path such as `/test/missing` to check the error page and return links.

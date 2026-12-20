@@ -706,8 +706,23 @@ details h4 { margin-top:20px }
 .run { margin:10px 0; gap:8px }
 .run select { flex:1; min-width:min(100%,180px) }
 pre { margin:14px 0 0; color:#b2efd5; background:#142b27; padding:16px; border-radius:6px; font: .83rem/1.7 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere }
-.workflow-preview { display:block; margin-top:16px; cursor:zoom-in }
-.workflow-preview img { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:6px }
+.pdf-slot { margin-top:16px }
+.no-js .pdf-reader { display:none }
+.pdf-reader { border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface) }
+.pdf-page { display:grid; grid-template-columns:minmax(0,1fr); place-items:center; aspect-ratio:16/9 }
+.pdf-page canvas { display:block; width:100%; height:auto }
+.pdf-page:has([role="status"]) { margin-bottom:51px }
+.pdf-controls { display:flex; align-items:center; padding:3px; border-top:1px solid var(--line) }
+.pdf-controls button { flex:none; width:44px; height:44px; display:grid; place-items:center; font-size:1.2rem; border-radius:5px }
+.pdf-controls button:hover { background:var(--wash) }
+.pdf-controls button:disabled { color:var(--muted); opacity:.5; cursor:default }
+.pdf-controls select { min-width:0; min-height:44px; padding:0 4px; font-size:.88rem; border:none; text-overflow:ellipsis }
+.pdf-controls :focus-visible { outline-offset:-3px }
+.pdf-slot dialog { width:min(96vw,calc(168dvh - 100px),1920px); max-width:none; padding:0; border:none; border-radius:8px; background:var(--surface); color:var(--ink) }
+.pdf-slot dialog::backdrop { background:#061311d9 }
+.pdf-slot dialog [data-expand] svg { display:none }
+.pdf-slot dialog [data-expand]::after { content:"×"; font-size:1.6rem }
+.pdf-slot iframe { display:block; width:100%; height:min(72vh,620px); border:1px solid var(--line) }
 .archive { padding-top:22px }
 .archive h3 { font-size:1.4rem; margin-bottom:22px }
 .archive-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 56px }
