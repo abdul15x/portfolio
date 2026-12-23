@@ -30,6 +30,21 @@ document.getElementById('runRequest').addEventListener('click', () => {
 const yearEl = document.getElementById('year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
+const clock = document.getElementById('islamabadTime');
+const pakistanTime = new Intl.DateTimeFormat('en-US', {
+  timeZone: 'Asia/Karachi', hour: 'numeric', minute: '2-digit', hour12: true
+});
+let clockTimer;
+function updateClock() {
+  clearTimeout(clockTimer);
+  const now = new Date();
+  clock.textContent = pakistanTime.format(now);
+  clock.dateTime = now.toISOString();
+  clockTimer = setTimeout(updateClock, 60000 - now.getTime() % 60000);
+}
+updateClock();
+document.addEventListener('visibilitychange', updateClock);
+
 const form = document.getElementById('contactForm');
 const message = form.elements.message;
 const statusText = document.getElementById('sent');
@@ -113,11 +128,11 @@ if (menuBtn && nav && navWrap) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 820 && nav.classList.contains('open')) setMenu(false);
+    if (window.innerWidth > 960 && nav.classList.contains('open')) setMenu(false);
   });
 }
 
-const sections = ['home', 'projects', 'experience', 'skills', 'about', 'opensource', 'contact'];
+const sections = ['home', 'projects', 'algorand-fellowship', 'experience', 'skills', 'opensource', 'contact'];
 const navSectionLinks = nav ? nav.querySelectorAll('.nav-primary a') : [];
 const sectionEls = sections.map(id => document.getElementById(id)).filter(Boolean);
 
@@ -140,6 +155,8 @@ if ('IntersectionObserver' in window && navSectionLinks.length) {
 const filterBtns = document.querySelectorAll('.filter-btn');
 const projects = document.querySelectorAll('.project');
 const filterStatus = document.getElementById('filterStatus');
+const extras = document.querySelector('.project-extras');
+const fellowship = document.getElementById('algorand-fellowship');
 if (filterBtns.length && projects.length) {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -162,11 +179,14 @@ if (filterBtns.length && projects.length) {
       for (const group of document.querySelectorAll('.project-list, .archive')) {
         group.hidden = !group.querySelector('.project:not([hidden])');
       }
+      // Keep filtered results together while the fellowship stays independent.
+      if (category === 'all') fellowship.after(extras);
+      else fellowship.before(extras);
       if (filterStatus) {
         const label = btn.textContent.trim();
         filterStatus.textContent = category === 'all'
-          ? `Showing all ${visible} projects.`
-          : `Showing ${visible} ${visible === 1 ? 'project' : 'projects'} in ${label}.`;
+          ? `Showing all ${visible} entries.`
+          : `Showing ${visible} ${visible === 1 ? 'entry' : 'entries'} in ${label}.`;
       }
     });
   });
@@ -176,7 +196,8 @@ if (filterBtns.length && projects.length) {
 function revealLinkedProject() {
   const id = location.hash.slice(1);
   const project = document.getElementById(id === 'insidershield' ? 'bti' : id);
-  if (!project?.matches('.project')) return;
+  if (!project?.matches('.project, #certification')) return;
+  if (id === 'certification') document.querySelector('[data-cat="all"]').click();
   if (project.hidden) document.querySelector('[data-cat="all"]').click();
   const study = project.querySelector('details');
   if (study) study.open = true;

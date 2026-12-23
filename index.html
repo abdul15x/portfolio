@@ -55,7 +55,17 @@
 <a class="skip-link" href="#home">Skip to content</a>
 <div class="nav-wrap" id="navWrap">
 <header class="wrap nav">
-  <a class="brand" href="#home" aria-label="AMA. Abdul Moueed Ahmad | home">AMA<span>.</span></a>
+  <a class="local-time" href="#home" title="Back to home">
+    <span class="sr-only">Home · </span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"/>
+      <ellipse cx="12" cy="12" rx="4.5" ry="10"/>
+      <path d="M2 12h20"/>
+    </svg>
+    <span>Islamabad<span class="country">, PK</span></span>
+    <span aria-hidden="true">·</span>
+    <time id="islamabadTime">UTC+5</time>
+  </a>
   <button class="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle dark mode">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
       <path class="moon" d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/>
@@ -68,9 +78,9 @@
   <nav class="navlinks" id="navlinks" aria-label="Primary">
     <div class="nav-primary">
       <a href="#projects">Projects</a>
+      <a href="#algorand-fellowship">Fellowship</a>
       <a href="#experience">Experience</a>
       <a href="#skills">Skills</a>
-      <a href="#about">About</a>
       <a href="#opensource">GitHub</a>
     </div>
     <div class="nav-actions">
@@ -82,10 +92,10 @@
 <main>
 <section class="wrap hero" id="home" tabindex="-1">
   <div class="hero-copy">
-    <p class="role">Software Engineer · Backend &amp; Applied AI</p>
-    <h1>Abdul Moueed<br> Ahmad<span>.</span></h1>
-    <p class="intro">I’m a final-year Computer Science student at Air University. I worked on Spring Boot API security during my internship at Stella Technology. Our final-year project, BTI, helps analysts investigate insider threats.</p>
-    <p class="availability">Open to graduate software engineering roles and internships</p>
+    <p class="role">Exploring Backend Engineering &amp; AI</p>
+    <h1>Abdul Moueed Ahmad<span>.</span></h1>
+    <p class="intro">Final-year Computer Science student at Air University and former Software Development Intern at Stella Technology, with experience in Java, Spring Boot, REST APIs, and machine learning.</p>
+    <p class="availability">Open to software engineering opportunities</p>
     <div class="hero-actions">
       <a class="pill primary" href="#projects">View projects <span aria-hidden="true">↘</span></a>
       <a class="pill" href="resume.pdf" target="_blank" rel="noopener" aria-label="View CV (PDF, opens in a new tab)">View CV <span aria-hidden="true">↗</span></a>
@@ -97,8 +107,9 @@
         <a class="icon-link" href="https://www.linkedin.com/in/abdul15" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.55V9h3.57v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
         </a>
-      <a href="mailto:abdulmoueedahmad@gmail.com" aria-label="Email Abdul" class="icon-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></a>
-      <span>Islamabad, Pakistan</span>
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=abdulmoueedahmad@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="Email Abdul Moueed Ahmad in Gmail (opens in a new tab)" title="Compose in Gmail" class="icon-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>
+      </a>
     </div>
   </div>
   <div class="art">
@@ -189,8 +200,6 @@
               <p class="card-name">Abdul Moueed Ahmad</p>
               <div class="card-role-line">
                 <span class="badge-role">BSCS Student</span>
-                <span class="badge-dot" aria-hidden="true">·</span>
-                <span class="badge-spec">Backend &amp; AI</span>
               </div>
             </div>
 
@@ -266,6 +275,7 @@
       <button type="button" class="filter-btn" data-cat="blockchain" aria-pressed="false">Blockchain</button>
       <button type="button" class="filter-btn" data-cat="automation" aria-pressed="false">Automation</button>
       <button type="button" class="filter-btn" data-cat="hackathon" aria-pressed="false">Hackathon</button>
+      <button type="button" class="filter-btn" data-cat="certification" aria-pressed="false">Certification</button>
     </div>
   </header>
   <p class="sr-only" id="filterStatus" role="status"></p>
@@ -308,7 +318,11 @@
         <h3>Behavioral Threat Intelligence (BTI)</h3>
         <p class="stack">Python, FastAPI, RabbitMQ, PostgreSQL, React, XGBoost, SHAP</p>
       </header>
-      <p>Our team built BTI to help small security teams investigate potential insider threats. My focus was anomaly detection, risk scoring and explaining what led the model to flag an account.</p>
+      <div>
+        <p>Our team built BTI to help small security teams investigate potential insider threats. My focus was anomaly detection, risk scoring and explaining what led the model to flag an account.</p>
+        <a class="source" href="http://52.65.64.147:3000/" target="_blank" rel="noopener noreferrer" aria-label="Live demo of BTI (opens in a new tab)">Live demo ↗</a>
+        <p class="credential"><strong>Source code</strong> · The repository is private while our final-year project is in progress.</p>
+      </div>
       <details class="case-study">
         <summary>Case study · from endpoint activity to an incident</summary>
         <div class="study-row gallery">
@@ -407,11 +421,22 @@
         </div>
       </details>
     </article>
+  </div>
+  <section class="project-list" aria-labelledby="hackathon-title">
+    <h3 id="hackathon-title">Hackathon Projects</h3>
     <article id="internshield" class="project" data-cat="ai hackathon">
       <header>
         <span class="label">03 / Qwen Local Hackathon · November 2026</span>
-        <h3>InternShield</h3>
+        <h4>InternShield</h4>
         <p class="stack">Qwen3-0.6B, Unsloth, LoRA, Ollama</p>
+        <figure class="hackathon-certificate">
+          <a href="images/qwen-participation.png" target="_blank" rel="noopener noreferrer">
+            <img src="images/qwen-participation.png" width="2246" height="1588" loading="lazy" alt="View Abdul Moueed Ahmad’s Qwen Local Hackathon 2026 certificate of participation for InternShield at full size">
+          </a>
+          <figcaption>
+            <a class="source" href="https://junaiddshaukat.github.io/finetune-anywhere/certificates/?id=QLH26-008-1" target="_blank" rel="noopener noreferrer">Verify participation certificate ↗</a>
+          </figcaption>
+        </figure>
       </header>
       <div>
         <p>I built InternShield to help students in Pakistan spot suspicious internship ads. It flags details like requests for advance payments or a CNIC and suggests ways to check the employer.</p>
@@ -424,43 +449,121 @@
         <div class="project-links">
           <a class="source" href="https://huggingface.co/abdul15x/Internshield">Model on Hugging Face ↗</a>
           <a class="source" href="https://github.com/junaiddshaukat/finetune-anywhere/pull/8">GitHub submission ↗</a>
+          <a class="source" href="https://lnkd.in/p/dXW5rRR4" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
         </div>
       </div>
     </article>
     <article id="festivalmint" class="project" data-cat="hackathon ai">
       <header>
         <span class="label">04 / Hackathon</span>
-        <h3>FestivalMint AI</h3>
+        <h4>FestivalMint AI</h4>
         <p class="stack">Next.js, TypeScript, Supabase, Gemini</p>
+        <img class="preview" src="festivalmint.jpg" loading="lazy" width="1200" height="780" alt="FestivalMint’s campus sponsorship exchange with entry points for organizers and sponsors">
       </header>
       <div>
         <p>Student societies can turn an event brief into sponsorship packages. Sponsors can see how well an event fits their audience before making an offer.</p>
         <details>
           <summary>How the matching works</summary>
-          <p>I redesigned the interface, fixed contrast issues and built the product video showcase.</p>
-          <img class="preview" src="festivalmint.jpg" loading="lazy" width="1200" height="780" alt="FestivalMint’s campus sponsorship exchange with entry points for organizers and sponsors">
           <p>The app calculates a match score using six factors. Gemini explains the score and drafts package options that organizers can edit.</p>
           <p>After a sponsor chooses a package, the server verifies the payment through PayPal Sandbox. Organizers can then share evidence of what they delivered.</p>
         </details>
         <a class="source" href="https://festivalmint.vercel.app/">Live demo ↗</a>
         <a class="source" href="https://github.com/abdul15x/FESTIVALMINT" aria-label="Source code ↗ for FestivalMint AI on GitHub">Source code ↗</a>
+        <a class="source" href="https://devpost.com/software/festivalmint?ref_content=user-portfolio&amp;ref_feature=in_progress" target="_blank" rel="noopener noreferrer">Devpost participation ↗</a>
       </div>
     </article>
+  </section>
+</section>
+
+<section class="wrap section split" id="algorand-fellowship" aria-labelledby="fellowship-title">
+  <h2 id="fellowship-title">Algorand Fellowship</h2>
+  <header>
+    <span class="label">Algorand Foundation · 2025</span>
+    <p class="fellowship-intro">During the fellowship, I explored how the Algorand blockchain works by building and deploying smart contracts on TestNet. I also learned how to connect Pera Wallet to a web app and use the Algorand JavaScript SDK to read account data.</p>
+  </header>
+  <figure class="fellowship-event">
+    <h3>Builder’s Connect · Islamabad</h3>
+    <div class="event-photos">
+      <a href="images/algorand/presentation.jpg">
+        <img src="images/algorand/presentation.jpg" width="1200" height="799" loading="lazy" alt="A speaker introduces Algorand Builder’s Connect at NIC Islamabad.">
+      </a>
+      <a href="images/algorand/session.jpg">
+        <img src="images/algorand/session.jpg" width="1152" height="1536" loading="lazy" alt="Attendees watching the Algorand presentation.">
+      </a>
+      <a href="images/algorand/group.jpg">
+        <img src="images/algorand/group.jpg" width="1152" height="1536" loading="lazy" alt="Group photo of Builder’s Connect participants.">
+      </a>
+      <a href="images/algorand/discussion.jpg">
+        <img src="images/algorand/discussion.jpg" width="1152" height="1536" loading="lazy" alt="Participants seated around the table for the discussion.">
+      </a>
+    </div>
+    <figcaption>
+      Algorand Pakistan brought local developers together at NIC Islamabad for an evening of conversation about building on Algorand.
+      <div class="event-credit">
+        <span>Photos by Algorand Pakistan</span>
+        <a class="source" href="https://lnkd.in/p/d4MSe3hF" target="_blank" rel="noopener noreferrer">View post on LinkedIn ↗</a>
+      </div>
+    </figcaption>
+  </figure>
+  <div>
+    <h3>Fellowship updates on LinkedIn</h3>
+    <ul class="fellowship-posts">
+      <li>
+        <a href="https://www.linkedin.com/posts/abdul15_algorand-algorandfellowship-algokit-activity-7369768981789827072-vq32" target="_blank" rel="noopener noreferrer">Getting started with AlgoKit ↗</a>
+        <p>My introduction to Web3 development through the Algorand Pakistan fellowship.</p>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/posts/abdul15_algorand-algokit-algorandfellowship-activity-7372993556225110016-Cw03" target="_blank" rel="noopener noreferrer">Week 3 · Counter smart contract ↗</a>
+        <p>I used AlgoKit to build my first smart contract, a counter on Algorand.</p>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/posts/abdul15_algorandfellowship-algorand-web3-activity-7385955642160807937-ul_v" target="_blank" rel="noopener noreferrer">BloodChain · Pera Wallet integration ↗</a>
+        <p>For the first stage of this blood donation prototype, I connected Pera Wallet to a Next.js app on TestNet.</p>
+      </li>
+    </ul>
   </div>
+</section>
+
+<div class="wrap project-extras">
+  <section class="archive split" id="certification" aria-labelledby="certification-title">
+    <h3 id="certification-title">Certification</h3>
+    <div>
+      <article class="course project" data-cat="certification">
+        <div>
+          <span class="label">LinkedIn Learning · September 2025</span>
+          <h4>Learning Docker</h4>
+          <p class="stack">Course by Carlos Nunez</p>
+          <a class="source" href="https://lnkd.in/p/d_jTeFQu" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
+        </div>
+        <a href="https://www.linkedin.com/learning/certificates/09ac124570ba928a7aa5b45a7f03e7225b80e4fac6de57bb30da105397efdd8c" target="_blank" rel="noopener noreferrer">
+          <img src="images/learning-docker.jpg" width="800" height="618" loading="lazy" alt="View Abdul Moueed Ahmad’s Learning Docker certificate on LinkedIn">
+        </a>
+      </article>
+      <article id="banksol" class="project" data-cat="certification blockchain">
+        <div class="course">
+          <div>
+            <span class="label">Simplilearn SkillUp · August 2025</span>
+            <h4>Blockchain Developer Training</h4>
+            <a class="source" href="https://lnkd.in/p/d33qmGTn" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn post about Blockchain Developer Training">LinkedIn post ↗</a>
+          </div>
+          <a href="images/blockchain-developer-training.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="images/blockchain-developer-training.jpg" width="800" height="565" loading="lazy" alt="View Abdul Moueed Ahmad’s Blockchain Developer Training certificate from Simplilearn SkillUp, completed August 19, 2025">
+          </a>
+        </div>
+        <h5 class="stack">Course project · BankSol</h5>
+        <p>I built a React app that connects to MetaMask and uses ethers.js to interact with a smart contract on Ethereum’s Sepolia test network. Users can check their balance, deposit test ETH and send it to another address.</p>
+        <a class="source" href="https://github.com/abdul15x/BankSol" target="_blank" rel="noopener noreferrer">BankSol on GitHub ↗</a>
+      </article>
+    </div>
+  </section>
   <div class="archive">
-    <h3>Smaller projects</h3>
-    <div class="archive-grid">
-      <article class="project" id="algocheck" data-cat="blockchain">
-        <h4>AlgoCheck</h4>
-        <p>Connect Pera Wallet and check an Algorand account on TestNet.</p>
-      </article>
-      <article class="project" data-cat="blockchain">
-        <h4><a href="https://github.com/abdul15x/BankSol">BankSol ↗</a></h4>
-        <p>A React interface for depositing and withdrawing test ETH on Sepolia.</p>
-      </article>
-      <article class="project" id="n8n" data-cat="automation ai">
-        <h4>n8n workflows · Telegram assistant</h4>
-        <p>For my first n8n workflow, I built a Telegram assistant that takes text and voice messages. Gladia transcribes voice notes, and OpenAI interprets the request. The assistant can log expenses in Google Sheets, send emails through Gmail and schedule events in Google Calendar.</p>
+    <h3>Other work</h3>
+    <article class="project split" id="n8n" data-cat="automation ai">
+        <div class="workflow-copy">
+          <h4>n8n workflows · Telegram assistant</h4>
+          <p>For my first n8n workflow, I built a Telegram assistant that takes text and voice messages. Gladia transcribes voice notes, and OpenAI interprets the request. The assistant can log expenses in Google Sheets, send emails through Gmail and schedule events in Google Calendar.</p>
+          <a class="source" href="https://lnkd.in/p/dchPfGVd" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
+        </div>
         <div class="pdf-slot">
           <div class="pdf-reader" role="group" aria-label="n8n walkthrough PDF">
             <div class="pdf-page">
@@ -480,36 +583,39 @@
           <dialog aria-label="Expanded n8n walkthrough"></dialog>
           <noscript><iframe src="n8n-walkthrough.pdf" title="n8n walkthrough PDF" loading="lazy"></iframe></noscript>
         </div>
-        <div class="project-links">
-          <a class="source" href="n8n-walkthrough.pdf" target="_blank" rel="noopener noreferrer">Open PDF in new tab ↗</a>
-          <a class="source" href="n8n-walkthrough.pdf" download>Download PDF (3 MB) ↓</a>
-          <a class="source" href="https://lnkd.in/p/dchPfGVd" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
-        </div>
-      </article>
-      <article class="project" data-cat="blockchain">
-        <h4>BloodChain</h4>
-        <p>A prototype for recording participation in blood donation campaigns on Algorand.</p>
-      </article>
-    </div>
+    </article>
   </div>
-</section>
+</div>
 
-<section class="wrap section split" id="experience">
+<section class="wrap section" id="experience">
   <h2>Experience</h2>
   <div>
-    <article>
+    <article class="experience-entry">
+      <div class="experience-summary">
       <span class="label">July – September 2026</span>
       <h3>Software Development Intern</h3>
       <p class="org">Stella Technology, Islamabad</p>
       <p>Built Java REST endpoints for clinic staff and modeled patient and appointment records in MongoDB. Added JWT authentication, role-based permissions, request validation and consistent error responses.</p>
-      <a class="work-link" href="#clinic">Clinic project ↑</a>
+      <div class="project-links">
+        <a class="work-link" href="#clinic">Clinic project ↑</a>
+        <a class="source" href="https://lnkd.in/p/d85nfDdV" target="_blank" rel="noopener noreferrer">LinkedIn post ↗</a>
+      </div>
+      </div>
+      <figure class="internship-photo">
+        <a href="images/stella-internship.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="images/stella-internship.jpg" width="800" height="800" loading="lazy" alt="View the full-size photo of Abdul Moueed Ahmad receiving his internship completion certificate at Stella Technology">
+        </a>
+        <figcaption>Internship completion · Stella Technology</figcaption>
+      </figure>
     </article>
-    <article>
+    <article class="experience-entry">
+      <div class="experience-summary">
       <span class="label">2025</span>
       <h3>Algorand Fellow</h3>
       <p class="org">Algorand Foundation, remote</p>
       <p>I used the JavaScript SDK to read account data, connected Pera Wallet to sign transactions and deployed smart contracts on TestNet.</p>
-      <a class="work-link" href="#algocheck">AlgoCheck ↑</a>
+      <a class="work-link" href="#algorand-fellowship">Fellowship highlights ↑</a>
+      </div>
     </article>
   </div>
 </section>
@@ -525,16 +631,6 @@
     <div><dt>Blockchain</dt><dd>Algorand SDK, Pera Wallet, ethers.js</dd></div>
     <div><dt>Tools</dt><dd>Git, GitHub, Docker, Linux, IntelliJ IDEA, Postman</dd></div>
   </dl>
-</section>
-
-<section class="wrap section split" id="about">
-  <h2>About me</h2>
-  <div>
-    <p>I’m completing a Bachelor of Science in Computer Science at Air University, Islamabad. I expect to graduate in 2027.</p>
-    <p>At Stella Technology, I worked on who could access patient records. As an Algorand Fellow, I explored how users authorize transactions. Our final-year project, <a href="#bti" class="work-link">BTI</a>, looks at what happens when an authorized account behaves unexpectedly.</p>
-    <p>For the Qwen Local Hackathon, I built <a class="work-link" href="#internshield">InternShield</a> so students can check job ads without uploading them.</p>
-    <p class="credential">Blockchain certificate, SimplyLearn</p>
-  </div>
 </section>
 
 <section class="wrap section" id="opensource">
@@ -557,6 +653,7 @@
   </div>
   <a class="source" href="https://github.com/abdul15x?tab=repositories">All repositories ↗</a>
   <a class="source" href="https://huggingface.co/abdul15x">Hugging Face ↗</a>
+  <a class="source" href="https://www.kaggle.com/abdulmoueedahmad/code" target="_blank" rel="noopener noreferrer">Kaggle notebook</a>
 </section>
 
 <section class="wrap section split" id="contact">
